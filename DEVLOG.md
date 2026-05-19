@@ -11,10 +11,12 @@
 
 **MILESTONE: Az elso igazi jatszhatosag elert!**
 
-- DroneController script megirva (Rigidbody2D thrust + rotacio, uj Input System)
-- A dron eloszor mozdult meg a kepernyon — ez az a pillanat, amiert megeri
-- Input mapping keszul: WASD / nyilbillentyu iranyitas, forgatas
-- Fizika alapok lefektetve: mass, drag, angularDrag beallitva Inspectorban
-- CameraFollow script: smooth follow, dead zone-nal
+- DroneController.cs working: Rigidbody2D thrust + rotacio, uj Input System
+- Cinemachine virtual camera follows drone (smooth, dead zone-nal)
+- SteelSoldier Floor+Objects tileset sliced (16x16 grid)
+- Tile Palette letrehozva
+- 3 Tilemap layer kialakitva: Ground, Obstacles, Decoration
+- Composite Collider 2D hatekonny utkozeshez
+- Drone scale 5x-re allitva a lathatosag miatt
 
 Ez az a pont, amikor a projekt ures Unity-bol "jatekka" valt.

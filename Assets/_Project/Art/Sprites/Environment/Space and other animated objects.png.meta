@@ -1,0 +1,1638 @@
+fileFormatVersion: 2
+guid: fb05f37a589b25748b2dc924296176ed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3152434922243819289
+    second: Space and other animated objects_0
+  - first:
+      213: 2664426388343356963
+    second: Space and other animated objects_1
+  - first:
+      213: -3272603401003856917
+    second: Space and other animated objects_2
+  - first:
+      213: 8168508654747607898
+    second: Space and other animated objects_3
+  - first:
+      213: -3892327375912262426
+    second: Space and other animated objects_4
+  - first:
+      213: 7354596745889897073
+    second: Space and other animated objects_5
+  - first:
+      213: -2594578956631188148
+    second: Space and other animated objects_6
+  - first:
+      213: -8359986843319040467
+    second: Space and other animated objects_7
+  - first:
+      213: 1025371447612943755
+    second: Space and other animated objects_8
+  - first:
+      213: 6862007706687823360
+    second: Space and other animated objects_9
+  - first:
+      213: -7647583700938620371
+    second: Space and other animated objects_10
+  - first:
+      213: -1852450692197509115
+    second: Space and other animated objects_11
+  - first:
+      213: -4657276016101749149
+    second: Space and other animated objects_12
+  - first:
+      213: 6098024252516741013
+    second: Space and other animated objects_13
+  - first:
+      213: 8907132638268974732
+    second: Space and other animated objects_14
+  - first:
+      213: 5564682462721009387
+    second: Space and other animated objects_15
+  - first:
+      213: 350203288394349102
+    second: Space and other animated objects_16
+  - first:
+      213: 6874349665434692600
+    second: Space and other animated objects_17
+  - first:
+      213: -2452358707806561712
+    second: Space and other animated objects_18
+  - first:
+      213: 6635695115623901944
+    second: Space and other animated objects_19
+  - first:
+      213: -7179246004121615112
+    second: Space and other animated objects_20
+  - first:
+      213: -4741078516333565497
+    second: Space and other animated objects_21
+  - first:
+      213: -835457740144927734
+    second: Space and other animated objects_22
+  - first:
+      213: 1056550235391850752
+    second: Space and other animated objects_23
+  - first:
+      213: 8889389316449027098
+    second: Space and other animated objects_24
+  - first:
+      213: -271391622377788064
+    second: Space and other animated objects_25
+  - first:
+      213: 6805630053345542727
+    second: Space and other animated objects_26
+  - first:
+      213: -4385239610965544768
+    second: Space and other animated objects_27
+  - first:
+      213: -6204506253364236868
+    second: Space and other animated objects_28
+  - first:
+      213: -224065428493984502
+    second: Space and other animated objects_29
+  - first:
+      213: 5811736304693411677
+    second: Space and other animated objects_30
+  - first:
+      213: -3809849153592003152
+    second: Space and other animated objects_31
+  - first:
+      213: 9182969717109235572
+    second: Space and other animated objects_32
+  - first:
+      213: -1959898421262027596
+    second: Space and other animated objects_33
+  - first:
+      213: 7578798462545036022
+    second: Space and other animated objects_34
+  - first:
+      213: 1237713488447308327
+    second: Space and other animated objects_35
+  - first:
+      213: -1097690800665362979
+    second: Space and other animated objects_36
+  - first:
+      213: 2190668927649072614
+    second: Space and other animated objects_37
+  - first:
+      213: -4903951616346224641
+    second: Space and other animated objects_38
+  - first:
+      213: 5729817216818320472
+    second: Space and other animated objects_39
+  - first:
+      213: -6609341779750316289
+    second: Space and other animated objects_40
+  - first:
+      213: 7517942628239044694
+    second: Space and other animated objects_41
+  - first:
+      213: -4236872075727783259
+    second: Space and other animated objects_42
+  - first:
+      213: 6480922378626696994
+    second: Space and other animated objects_43
+  - first:
+      213: -3584348395228117797
+    second: Space and other animated objects_44
+  - first:
+      213: -6912674884093166704
+    second: Space and other animated objects_45
+  - first:
+      213: 232004886618193585
+    second: Space and other animated objects_46
+  - first:
+      213: 1491584529367623253
+    second: Space and other animated objects_47
+  - first:
+      213: -3793258552957937
+    second: Space and other animated objects_48
+  - first:
+      213: -6895217605098201182
+    second: Space and other animated objects_49
+  - first:
+      213: 4377071276196024494
+    second: Space and other animated objects_50
+  - first:
+      213: -5100969015759148532
+    second: Space and other animated objects_51
+  - first:
+      213: 1923602643423827462
+    second: Space and other animated objects_52
+  - first:
+      213: 6040476884081929441
+    second: Space and other animated objects_53
+  - first:
+      213: -3646992436991045245
+    second: Space and other animated objects_54
+  - first:
+      213: -660543273078584040
+    second: Space and other animated objects_55
+  - first:
+      213: 7001335530817737227
+    second: Space and other animated objects_56
+  - first:
+      213: 3763159008038245448
+    second: Space and other animated objects_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Space and other animated objects_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 303
+        width: 97
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8fe1af32d4044d0800000000000000
+      internalID: -3152434922243819289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_1
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 447
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ef167fea1f9f420800000000000000
+      internalID: 2664426388343356963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 480
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb0e68bb806592d0800000000000000
+      internalID: -3272603401003856917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 465
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a536fe6c75f5c5170800000000000000
+      internalID: 8168508654747607898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 480
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4a831cfdcabf9c0800000000000000
+      internalID: -3892327375912262426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_5
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 448
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ad20926c6c01660800000000000000
+      internalID: 7354596745889897073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_6
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 464
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d5b448f243efbd0800000000000000
+      internalID: -2594578956631188148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_7
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 480
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d268705524c5bfb80800000000000000
+      internalID: -8359986843319040467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_8
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 319
+        width: 107
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d2cc126e9da3e00800000000000000
+      internalID: 1025371447612943755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_9
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 454
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ede1b17afba3f50800000000000000
+      internalID: 6862007706687823360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_10
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 464
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d228c7384235ed590800000000000000
+      internalID: -7647583700938620371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_11
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 449
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50814aff8e5ca46e0800000000000000
+      internalID: -1852450692197509115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_12
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 447
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e0f4f73280e5fb0800000000000000
+      internalID: -4657276016101749149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_13
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 449
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f2afabfb880a450800000000000000
+      internalID: 6098024252516741013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_14
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 441
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c866f4741fd7c9b70800000000000000
+      internalID: 8907132638268974732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_15
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 453
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6e4568739b93d40800000000000000
+      internalID: 5564682462721009387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_16
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 436
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a3beb090c2cd400800000000000000
+      internalID: 350203288394349102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_17
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 439
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb6f0e4998966f50800000000000000
+      internalID: 6874349665434692600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_18
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 435
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a9a579fb877fdd0800000000000000
+      internalID: -2452358707806561712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_19
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 441
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8faae8cdc89b61c50800000000000000
+      internalID: 6635695115623901944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_20
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 434
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f44039ebc13e5c90800000000000000
+      internalID: -7179246004121615112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 433
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9a3bd653e443eb0800000000000000
+      internalID: -4741078516333565497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_22
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 436
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c9fcd9c9bd764f0800000000000000
+      internalID: -835457740144927734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_23
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 425
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 009f2eb57de99ae00800000000000000
+      internalID: 1056550235391850752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_24
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 418
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14c81d3c747d5b70800000000000000
+      internalID: 8889389316449027098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_25
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 416
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06da721e1c2db3cf0800000000000000
+      internalID: -271391622377788064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_26
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 402
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742426ac974727e50800000000000000
+      internalID: 6805630053345542727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_27
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 418
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c03d6dcecf7423c0800000000000000
+      internalID: -4385239610965544768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_28
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 388
+        width: 24
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbde8897f6a25e9a0800000000000000
+      internalID: -6204506253364236868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_29
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 402
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d9b201ea5f3ecf0800000000000000
+      internalID: -224065428493984502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_30
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 371
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ffd71906f67a050800000000000000
+      internalID: 5811736304693411677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_31
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 387
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b573585162b02bc0800000000000000
+      internalID: -3809849153592003152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_32
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 351
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f1773ed46707f70800000000000000
+      internalID: 9182969717109235572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_33
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 370
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4f3d415ca0dc4e0800000000000000
+      internalID: -1959898421262027596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_34
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 368
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f206482c0d4d2960800000000000000
+      internalID: 7578798462545036022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_35
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 368
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7228c9c2cdd3d2110800000000000000
+      internalID: 1237713488447308327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_36
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 355
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd7029580834c0f0800000000000000
+      internalID: -1097690800665362979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_37
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 351
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5420578c1d66e10800000000000000
+      internalID: 2190668927649072614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_38
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 322
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff70bf7bcf9a1fbb0800000000000000
+      internalID: -4903951616346224641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_39
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 319
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8549f5c9666648f40800000000000000
+      internalID: 5729817216818320472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_40
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 319
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff695da4ba6e644a0800000000000000
+      internalID: -6609341779750316289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_41
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 304
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65074f51df8155860800000000000000
+      internalID: 7517942628239044694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_42
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa39778b4b9335c0800000000000000
+      internalID: -4236872075727783259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_43
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 287
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2278ce2e09cd0f950800000000000000
+      internalID: 6480922378626696994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_44
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 292
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4cf2f0026d14ec0800000000000000
+      internalID: -3584348395228117797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_45
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 305
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09bbcdd51de3110a0800000000000000
+      internalID: -6912674884093166704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_46
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 256
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be3805173f383300800000000000000
+      internalID: 232004886618193585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_47
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 289
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556ec690a3c23b410800000000000000
+      internalID: 1491584529367623253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_48
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 288
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04e86b2d0682fff0800000000000000
+      internalID: -3793258552957937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_49
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 271
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af1a1fde144f40a0800000000000000
+      internalID: -6895217605098201182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_50
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 271
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea0da3e822b7ebc30800000000000000
+      internalID: 4377071276196024494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_51
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 271
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ae66dc4b7b539b0800000000000000
+      internalID: -5100969015759148532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_52
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 255
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606974a996202ba10800000000000000
+      internalID: 1923602643423827462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_53
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 273
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec69a5e8b514d350800000000000000
+      internalID: 6040476884081929441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_54
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 273
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381dc9e73b7436dc0800000000000000
+      internalID: -3646992436991045245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_55
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 255
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d8061946745d6f0800000000000000
+      internalID: -660543273078584040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_56
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 259
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0256b3129db92160800000000000000
+      internalID: 7001335530817737227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space and other animated objects_57
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 256
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8445e630e2d693430800000000000000
+      internalID: 3763159008038245448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Space and other animated objects_0: -3152434922243819289
+      Space and other animated objects_1: 2664426388343356963
+      Space and other animated objects_10: -7647583700938620371
+      Space and other animated objects_11: -1852450692197509115
+      Space and other animated objects_12: -4657276016101749149
+      Space and other animated objects_13: 6098024252516741013
+      Space and other animated objects_14: 8907132638268974732
+      Space and other animated objects_15: 5564682462721009387
+      Space and other animated objects_16: 350203288394349102
+      Space and other animated objects_17: 6874349665434692600
+      Space and other animated objects_18: -2452358707806561712
+      Space and other animated objects_19: 6635695115623901944
+      Space and other animated objects_2: -3272603401003856917
+      Space and other animated objects_20: -7179246004121615112
+      Space and other animated objects_21: -4741078516333565497
+      Space and other animated objects_22: -835457740144927734
+      Space and other animated objects_23: 1056550235391850752
+      Space and other animated objects_24: 8889389316449027098
+      Space and other animated objects_25: -271391622377788064
+      Space and other animated objects_26: 6805630053345542727
+      Space and other animated objects_27: -4385239610965544768
+      Space and other animated objects_28: -6204506253364236868
+      Space and other animated objects_29: -224065428493984502
+      Space and other animated objects_3: 8168508654747607898
+      Space and other animated objects_30: 5811736304693411677
+      Space and other animated objects_31: -3809849153592003152
+      Space and other animated objects_32: 9182969717109235572
+      Space and other animated objects_33: -1959898421262027596
+      Space and other animated objects_34: 7578798462545036022
+      Space and other animated objects_35: 1237713488447308327
+      Space and other animated objects_36: -1097690800665362979
+      Space and other animated objects_37: 2190668927649072614
+      Space and other animated objects_38: -4903951616346224641
+      Space and other animated objects_39: 5729817216818320472
+      Space and other animated objects_4: -3892327375912262426
+      Space and other animated objects_40: -6609341779750316289
+      Space and other animated objects_41: 7517942628239044694
+      Space and other animated objects_42: -4236872075727783259
+      Space and other animated objects_43: 6480922378626696994
+      Space and other animated objects_44: -3584348395228117797
+      Space and other animated objects_45: -6912674884093166704
+      Space and other animated objects_46: 232004886618193585
+      Space and other animated objects_47: 1491584529367623253
+      Space and other animated objects_48: -3793258552957937
+      Space and other animated objects_49: -6895217605098201182
+      Space and other animated objects_5: 7354596745889897073
+      Space and other animated objects_50: 4377071276196024494
+      Space and other animated objects_51: -5100969015759148532
+      Space and other animated objects_52: 1923602643423827462
+      Space and other animated objects_53: 6040476884081929441
+      Space and other animated objects_54: -3646992436991045245
+      Space and other animated objects_55: -660543273078584040
+      Space and other animated objects_56: 7001335530817737227
+      Space and other animated objects_57: 3763159008038245448
+      Space and other animated objects_6: -2594578956631188148
+      Space and other animated objects_7: -8359986843319040467
+      Space and other animated objects_8: 1025371447612943755
+      Space and other animated objects_9: 6862007706687823360
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
