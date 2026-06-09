@@ -20,3 +20,20 @@
 - Drone scale 5x-re allitva a lathatosag miatt
 
 Ez az a pont, amikor a projekt ures Unity-bol "jatekka" valt.
+
+## 2026-06-09 — Sprint 2 — **Teljes gameplay loop + polish!**
+
+**MILESTONE: A jatek vegigjatszhato egy teljes kuldetes-korben!**
+
+- Cinemachine Confiner 2D bekotve a kamera hatarainak korlatozasahoz
+- Edge Collider 2D a vilag szeleinek lezarasahoz (a dron nem repulhet ki a palyarol)
+- Polish layer: DOTween animaciok mindenhol (UI fade/slide, scale pop)
+- NPC quest giver teljes dialogus rendszerrel (DialogData ScriptableObject)
+- Typewriter szoveg effekt DOTween-nel, sorrol sorra leptetheto
+- InteractionPrompt: vilagter-beli lebego "[F] Beszelgetes" felirat az NPC felett
+- MissionManager: futasidoben kioszthato kuldetes az NPC-tol (AssignMission)
+- MissionCompleteBanner: dramai teljesites-visszajelzes
+- HUDPulse: vizualis visszajelzes az inventory valtozasokra
+- Animalt NPC karakter idle animacioval
+
+**Complete loop:** NPC megszolitas → kuldetes atvetel → eroforras gyujtes → visszateres → teljesites-dialog. Ez a projekt elso vegigvieheto jatekmenet-kore.

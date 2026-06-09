@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1888b250a665dc945a277bd98eb0a1a4, type: 3}
+  m_Name: Crystal
+  m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.ResourceData
+  resourceName: Crystal
+  icon: {fileID: 1265936100, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
+  color: {r: 0.227451, g: 0.47450984, b: 0.73333335, a: 1}
+  description: "Energiakrist\xE1ly a bolyg\xF3 felsz\xEDn\xE9r\u0151l."

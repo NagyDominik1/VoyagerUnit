@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f41035d77c99a4291c45883b17be96, type: 3}
+  m_Name: Mission_FirstCrystals
+  m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.MissionData
+  title: "Els\u0151 k\xFCldet\xE9s"
+  description: "Gy\u0171jts 5 krist\xE1lyt a bolyg\xF3 felsz\xEDn\xE9r\u0151l."
+  requiredResource: {fileID: 11400000, guid: d2535498d861163478735f99d9913582, type: 2}
+  requiredAmount: 5
+  completionMessage: "K\xFCldet\xE9s teljes\xEDtve! T\xE9rj vissza a b\xE1zisra."
