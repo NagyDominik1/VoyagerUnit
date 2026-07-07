@@ -37,3 +37,23 @@ Ez az a pont, amikor a projekt ures Unity-bol "jatekka" valt.
 - Animalt NPC karakter idle animacioval
 
 **Complete loop:** NPC megszolitas → kuldetes atvetel → eroforras gyujtes → visszateres → teljesites-dialog. Ez a projekt elso vegigvieheto jatekmenet-kore.
+
+## 2026-07-07 — Sprint 3 — **Combat system + Sci-Fi UI overhaul!**
+
+**MILESTONE: A jatek harcolhato — ellensegek, fegyverek, halal es ujraindulas!**
+
+- Enemy AI teljes allapotgeppel (Patrol → Chase → Attack):
+  * Line of Sight raycast — csak akkor eszlel, ha tenyleg latja a celt
+  * Wall Avoidance whisker raycastek az akadalykerulesre
+  * Waypoint patrol a spawn (home) korul
+  * Smooth velocity (SmoothDamp) a rangatozas ellen
+  * Debug gizmok a Scene nezetben (detect/attack range, LOS vonal)
+- Dedikalt Obstacles layer a LOS/pathing pontossagert (a Default layer onutkozest okozott a raycasteknel)
+- 3 Fighter ellenseg kihelyezve, sajat health bar-okkal
+- Player fegyver rendszer: Space-re loves, cooldown, WeaponData ScriptableObject
+- GameOver banner R-restart funkcioval
+- Teljes UI redesign a Kenney Sci-Fi UI Pack-kel:
+  * HealthPanel, MissionPanel, InventoryPanel
+  * DialogBox, GameOverBanner
+
+Data-driven design: EnemyData es WeaponData ScriptableObject-ek — uj ellenseg/fegyver = uj asset, kod nelkul.

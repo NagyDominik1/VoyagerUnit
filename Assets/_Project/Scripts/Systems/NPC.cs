@@ -86,7 +86,7 @@ namespace VoyagerUnit.Systems
         {
             if (other == null) return false;
 
-            bool taggedPlayer = other.CompareTag("Player") || other.CompareTag("Drone");
+            bool taggedPlayer = other.CompareTag("Player");
             bool hasInventory = other.GetComponentInParent<Inventory>() != null;
 
             return taggedPlayer || hasInventory;
