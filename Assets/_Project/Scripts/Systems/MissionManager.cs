@@ -114,6 +114,10 @@ namespace VoyagerUnit.Systems
             {
                 isCompleted = true;
                 OnMissionCompleted?.Invoke(currentMission);
+
+                // Küldetés-teljesítés hang
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlayMissionComplete();
             }
         }
     }

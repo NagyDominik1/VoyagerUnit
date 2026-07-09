@@ -72,6 +72,10 @@ namespace VoyagerUnit.Systems
             PlayerHealth ph = other.GetComponentInParent<PlayerHealth>();
             if (ph != null && ph.gameObject != shooter)
             {
+                // Becsapódás hang
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlayImpact();
+
                 ph.TakeDamage(damage);
                 Destroy(gameObject);
                 return;
@@ -81,6 +85,10 @@ namespace VoyagerUnit.Systems
             EnemyHealth eh = other.GetComponentInParent<EnemyHealth>();
             if (eh != null && eh.gameObject != shooter)
             {
+                // Becsapódás hang
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlayImpact();
+
                 eh.TakeDamage(damage);
                 Destroy(gameObject);
                 return;

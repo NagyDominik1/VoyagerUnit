@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using VoyagerUnit.Systems;
 
 namespace VoyagerUnit.Player
 {
@@ -68,6 +69,10 @@ namespace VoyagerUnit.Player
             {
                 // Halál
                 OnPlayerDied?.Invoke();
+
+                // Game Over hang
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlayGameOver();
             }
             else
             {

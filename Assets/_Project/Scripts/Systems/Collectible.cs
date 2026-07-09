@@ -56,6 +56,10 @@ namespace VoyagerUnit.Systems
                     ft.Show($"+{amount} {resourceData.ResourceName}", resourceData.ResourceColor);
             }
 
+            // Gyűjtés hang (a megsemmisülés előtt indítjuk)
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayCollect();
+
             Destroy(gameObject);
         }
     }

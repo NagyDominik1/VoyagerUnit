@@ -50,6 +50,10 @@ namespace VoyagerUnit.UI
         private bool isOpen;
         private Tween typewriterTween;
 
+        private float lastBlipTime;                      // mikor szólt utoljára a dialog blip
+        private int lastDisplayedCharCount;              // hány karaktert írtunk ki eddig (csak új karakternél blip)
+        [SerializeField] private float minBlipInterval = 0.5f;      // minimum idő két blip között (mp) → max ~2/mp
+
         // --- Public állapot ---
 
         /// <summary>True, ha a dialog ablak épp nyitva van.</summary>
@@ -166,13 +170,28 @@ namespace VoyagerUnit.UI
 
             typewriterTween?.Kill();
 
+            // Új sor kezdődik → a karakterszámláló nullázása
+            lastDisplayedCharCount = 0;
+
             float duration = fullText.Length / Mathf.Max(1f, typewriterSpeed);
 
             typewriterTween = DOTween.To(() => 0, x =>
             {
-                int chars = Mathf.RoundToInt(x);
+                int currentChars = Mathf.RoundToInt(x);
                 if (dialogText != null)
-                    dialogText.text = fullText.Substring(0, Mathf.Min(chars, fullText.Length));
+                    dialogText.text = fullText.Substring(0, Mathf.Min(currentChars, fullText.Length));
+
+                // Blip csak akkor szól, ha ÚJ karakter jelent meg (a text még nem ért végig)
+                // ÉS eltelt legalább minBlipInterval a legutolsó blip óta.
+                // Így a szöveg befejeztével nem "beep-el" tovább.
+                if (currentChars > lastDisplayedCharCount
+                    && Time.time - lastBlipTime >= minBlipInterval
+                    && AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlayDialogBlip();
+                    lastBlipTime = Time.time;
+                }
+                lastDisplayedCharCount = currentChars;
             }, fullText.Length, duration)
             .OnComplete(() =>
             {

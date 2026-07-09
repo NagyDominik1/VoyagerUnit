@@ -45,6 +45,10 @@ namespace VoyagerUnit.Player
         /// </summary>
         private void Fire()
         {
+            // Lövés hang (event-driven — nem kell saját AudioSource)
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayShootPlayer();
+
             if (currentWeapon.ProjectilePrefab == null)
                 return;
 

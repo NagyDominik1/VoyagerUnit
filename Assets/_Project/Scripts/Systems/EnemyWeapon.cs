@@ -51,6 +51,10 @@ namespace VoyagerUnit.Systems
         // Kilő egy lövedéket a firePoint-ból (vagy a transform-ból) a "fel" irányba
         private void Fire()
         {
+            // Ellenség lövés hang
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayShootEnemy();
+
             WeaponData weapon = ai.EnemyData.Weapon;
             if (weapon.ProjectilePrefab == null)
                 return;
