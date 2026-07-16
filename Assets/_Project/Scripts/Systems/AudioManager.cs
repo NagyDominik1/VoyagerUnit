@@ -102,6 +102,18 @@ namespace VoyagerUnit.Systems
                 musicSource.Stop();
         }
 
+        /// <summary>
+        /// Beállítja a zene hangerejét (0–1 közé vágva), és azonnal alkalmazza
+        /// az éppen szóló <c>musicSource</c>-ra. Használható pl. fade átmenetekhez.
+        /// </summary>
+        /// <param name="volume">A kívánt hangerő; a metódus 0 és 1 közé korlátozza.</param>
+        public void SetMusicVolume(float volume)
+        {
+            musicVolume = Mathf.Clamp01(volume);
+            if (musicSource != null)
+                musicSource.volume = musicVolume;
+        }
+
         // ------------------------------------------------------------
         // Kényelmi metódusok — a hívó nem foglalkozik a konkrét klippel
         // ------------------------------------------------------------

@@ -57,3 +57,21 @@ Ez az a pont, amikor a projekt ures Unity-bol "jatekka" valt.
   * DialogBox, GameOverBanner
 
 Data-driven design: EnemyData es WeaponData ScriptableObject-ek — uj ellenseg/fegyver = uj asset, kod nelkul.
+
+## 2026-07-16 — Sprint 4 — **MainMenu + Persistent audio bootstrap!**
+
+**MILESTONE: A jatek ipari-standard Bootstrap → MainMenu → Gameplay folyammal indul!**
+
+- MainMenuBootstrap.cs: teljes menu UI proceduralisan, kodbol (Canvas, cim, subtitle, Start/Exit gombok, verzio felirat)
+- Auto EventSystem generalas InputSystemUIInputModule-lal — a gombok kattinthatoak kezi setup nelkul
+- DOTween fade-in animacio a menu megjelenesekor
+- Animalt csillagos hatter a Foozle Environment Pack-bol
+- GameBootstrap.cs: persistent manager-ek inicializalasa dedikalt Bootstrap scene-ben
+- AudioManager singleton DontDestroyOnLoad-dal — tuleli a jelenetvaltasokat
+- A zene folytonosan szol a scene-atmenetek kozben (nem szakad meg)
+- SetMusicVolume metodus runtime hangero-vezerleshez
+- Dialog blip fix: karakter-triggered + interval throttle
+- Ambient music integralva az AudioManager prefabba
+- Build Settings sorrend: Bootstrap (0) → MainMenu (1) → Planet_01 (2)
+
+Ez a pont, amikor a projekt "Unity Play-bol inditott jelenet" helyett igazi jatek-belepesi ponttal (Bootstrap scene) mukodik.
