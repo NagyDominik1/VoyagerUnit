@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using TMPro;
 using DG.Tweening;
+using VoyagerUnit.Player;
 using VoyagerUnit.Systems;
 
 namespace VoyagerUnit.UI
@@ -115,6 +116,10 @@ namespace VoyagerUnit.UI
         /// <summary>Start gomb: kattanás hang, fade-out, majd a játék-jelenet betöltése.</summary>
         public void OnStartClicked()
         {
+            // Új játék indításakor a perzisztens pajzs-állapotot nullázzuk,
+            // hogy az előző futásból ne maradjon aktív pajzs.
+            PlayerShield.ResetPersistentState();
+
             // AudioManager gomb kattanás (ha van a jelenetben)
             if (AudioManager.Instance != null)
                 AudioManager.Instance.PlayButtonClick();

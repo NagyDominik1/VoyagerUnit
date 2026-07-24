@@ -14,6 +14,9 @@ namespace VoyagerUnit.Systems
 
         [SerializeField] private Inventory inventory;
 
+        // A wave-alapú küldetéshez; null, ha ez az NPC/manager nem használ hullámokat
+        [SerializeField] private WaveManager waveManager;
+
         // Az induláskor aktív küldetés; null marad, ha nincs kezdő küldetés
         [SerializeField] private MissionData currentMission;
 
@@ -55,12 +58,18 @@ namespace VoyagerUnit.Systems
         {
             if (inventory != null)
                 inventory.OnInventoryChanged += HandleInventoryChanged;
+
+            if (waveManager != null)
+                waveManager.OnAllWavesCompleted += HandleAllWavesCompleted;
         }
 
         private void OnDisable()
         {
             if (inventory != null)
                 inventory.OnInventoryChanged -= HandleInventoryChanged;
+
+            if (waveManager != null)
+                waveManager.OnAllWavesCompleted -= HandleAllWavesCompleted;
         }
 
         private void Start()
@@ -86,6 +95,9 @@ namespace VoyagerUnit.Systems
         /// <param name="mission">Az aktiválandó küldetés adatai.</param>
         public void AssignMission(MissionData mission)
         {
+            // DEBUG: a lánc belépési pontja — mit és milyen céllal kapunk
+            Debug.Log($"[MissionManager] AssignMission called with: {mission?.name}, GoalType: {mission?.GoalType}");
+
             if (mission == null) return;
 
             currentMission = mission;
@@ -93,10 +105,29 @@ namespace VoyagerUnit.Systems
 
             OnMissionAssigned?.Invoke(currentMission);
 
-            int initial = inventory != null
-                ? inventory.GetResourceCount(currentMission.RequiredResource)
-                : 0;
-            OnMissionProgressChanged?.Invoke(currentMission, initial, currentMission.RequiredAmount);
+            // A cél típusa dönti el, hogyan indul / követhető a küldetés
+            if (mission.GoalType == MissionData.MissionGoalType.SurviveWave)
+            {
+                // DEBUG: kiírjuk a waveManager állapotát AKKOR IS, ha null,
+                // hogy látsszon, ha a bekötés hiányzik ezen a példányon
+                Debug.Log($"[MissionManager] Calling WaveManager.StartWaves(), waveManager != null: {waveManager != null}");
+
+                // Hullám-küldetés: azonnal indítjuk a wave szekvenciát
+                if (waveManager != null)
+                    waveManager.StartWaves();
+            }
+            else if (mission.GoalType == MissionData.MissionGoalType.CollectResource)
+            {
+                // Eredeti logika: kezdeti progress kiszámítása az inventory alapján
+                int currentAmount = inventory != null
+                    ? inventory.GetResourceCount(mission.RequiredResource)
+                    : 0;
+                OnMissionProgressChanged?.Invoke(mission, currentAmount, mission.RequiredAmount);
+            }
+            else
+            {
+                // ReturnToNPC: nincs számszerű progress — az NPC-vel beszélgetés zárja le
+            }
         }
 
         // -------------------------------------------------------
@@ -119,6 +150,21 @@ namespace VoyagerUnit.Systems
                 if (AudioManager.Instance != null)
                     AudioManager.Instance.PlayMissionComplete();
             }
+        }
+
+        // A WaveManager.OnAllWavesCompleted eseményre feliratkozott callback:
+        // egy SurviveWave típusú küldetést teljesítettnek jelöl, ha minden hullám lezárult.
+        private void HandleAllWavesCompleted()
+        {
+            if (currentMission == null || isCompleted) return;
+            if (currentMission.GoalType != MissionData.MissionGoalType.SurviveWave) return;
+
+            isCompleted = true;
+            OnMissionCompleted?.Invoke(currentMission);
+
+            // Küldetés-teljesítés hang (ugyanaz, mint a gyűjtős küldetésnél)
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayMissionComplete();
         }
     }
 }

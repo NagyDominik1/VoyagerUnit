@@ -9,8 +9,23 @@ namespace VoyagerUnit.Systems
     [CreateAssetMenu(fileName = "NewMission", menuName = "Voyager Unit/Mission Data")]
     public class MissionData : ScriptableObject
     {
+        /// <summary>
+        /// A küldetés célja határozza meg, hogyan teljesül.
+        /// </summary>
+        public enum MissionGoalType
+        {
+            CollectResource,   // eredeti: adott erőforrásból gyűjts eleget (alapértelmezett)
+            SurviveWave,       // új: éld túl / semmisítsd meg az ellenség-hullámot
+            ReturnToNPC        // új: térj vissza az NPC-hez a lezáráshoz
+        }
+
         // --- Inspector mezők ---
 
+        [Header("Goal")]
+        // A küldetés típusa; a ResourceType/RequiredAmount csak CollectResource esetén releváns
+        [SerializeField] private MissionGoalType goalType = MissionGoalType.CollectResource;
+
+        [Header("General")]
         [SerializeField] private string title = "Első küldetés";
 
         [TextArea]
@@ -25,6 +40,9 @@ namespace VoyagerUnit.Systems
         [SerializeField] private string completionMessage = "Küldetés teljesítve! Térj vissza a bázisra.";
 
         // --- Property getterek ---
+
+        /// <summary>A küldetés célja (gyűjtés / hullám túlélés / visszatérés).</summary>
+        public MissionGoalType GoalType => goalType;
 
         /// <summary>A küldetés megjelenítési neve.</summary>
         public string Title => title;

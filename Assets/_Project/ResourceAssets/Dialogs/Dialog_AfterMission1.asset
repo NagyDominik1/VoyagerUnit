@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0da75addde2f9b44b4842e51f2e06af, type: 3}
+  m_Name: Dialog_AfterMission1
+  m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
+  speakerName: "B\xE1zis Parancsnok"
+  dialogLines:
+  - "Kiv\xE1l\xF3an siker\xFClt! Megvan mind az 5 krist\xE1ly!"
+  - " De v\xE1rjunk... radarjaim jeleznek!"
+  - "AZ ELLENS\xC9G R\xC1T\xC1MADT A B\xC1ZISRA! Vigy\xE1zz, j\xF6nnek!"
+  - "Semmis\xEDtsd meg az \xF6sszes dr\xF3nt! Sz\xE1m\xEDtok r\xE1d, pil\xF3ta!"
+  missionToGive: {fileID: 11400000, guid: a6ba540a645623642a58bba9ad258cd7, type: 2}
+  isMissionCompleteDialog: 1

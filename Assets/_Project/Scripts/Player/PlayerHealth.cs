@@ -19,6 +19,7 @@ namespace VoyagerUnit.Player
         private int currentHealth;       // aktuális életerő
         private bool isInvulnerable;     // épp sebezhetetlen-e
         private float invulnTimer;       // hátralévő i-frame idő
+        private PlayerShield shield;     // opcionális pajzs (ha van a drónon)
 
         /// <summary>Akkor sül el, ha az életerő megváltozik. (current, max)</summary>
         public event Action<int, int> OnHealthChanged;
@@ -39,6 +40,9 @@ namespace VoyagerUnit.Player
         {
             // Induláskor teljes életerő
             currentHealth = maxHealth;
+
+            // A pajzs komponens ugyanezen a GameObject-en lehet (opcionális)
+            shield = GetComponent<PlayerShield>();
         }
 
         private void Update()
@@ -62,7 +66,17 @@ namespace VoyagerUnit.Player
             if (!IsAlive || isInvulnerable)
                 return;
 
-            currentHealth = Mathf.Max(0, currentHealth - amount);
+            int remainingDamage = amount;
+
+            // Először a pajzs fogja el a sebzést (ha aktív), és csak a maradék jut a HP-re
+            if (shield != null && shield.IsActive)
+                remainingDamage = shield.AbsorbDamage(amount);
+
+            // Ha a pajzs mindent elnyelt, a HP nem sérül (nincs i-frame sem)
+            if (remainingDamage <= 0)
+                return;
+
+            currentHealth = Mathf.Max(0, currentHealth - remainingDamage);
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
             if (currentHealth <= 0)

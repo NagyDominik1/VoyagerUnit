@@ -75,3 +75,24 @@ Data-driven design: EnemyData es WeaponData ScriptableObject-ek — uj ellenseg/
 - Build Settings sorrend: Bootstrap (0) → MainMenu (1) → Planet_01 (2)
 
 Ez a pont, amikor a projekt "Unity Play-bol inditott jelenet" helyett igazi jatek-belepesi ponttal (Bootstrap scene) mukodik.
+
+## 2026-07-24 — Sprint 5 — **Teljes story loop: kuldetes-lanc + wave defense + shield reward!**
+
+**MILESTONE: A jatek vegigjatszhato egy teljes tortenet-korben — harom kuldetes, hullamvedelem es jutalom-pajzs!**
+
+- WaveManager: hullam-alapu ellenseg-spawnolas (2, majd 3 ellenseg), sajat szamlalassal
+- 5 EnemySpawnPoint kihelyezve a bazis kore
+- MissionData bovites: MissionGoalType enum (Collect / Wave / Return)
+- MissionManager: a kuldetes tipusa szerinti routing (gyujtes / hullam / visszateres)
+- NPC 4-fazisu dialog progresszio (initial → afterMission1 → afterMission2 → final)
+- Uj dialog asset-ek: Dialog_AfterMission1, Dialog_AfterMission2, Dialog_Final
+- Uj kuldetes asset-ek: Mission_Wave, Mission_Return
+- PlayerShield: perzisztens pajzs allapot statikus mezoben — tuleli a scene-valtast
+- Shield damage absorption: a beerkezo sebzest eloszor a pajzs nyeli el, csak a maradek jut a HP-re
+- ShieldHUD: kulon pajzs-sav (Filled Image) DOTween animacioval + tores-villanas
+- GoldenCrystal ResourceData (sarga kristaly jutalom)
+- Kristaly trade-in mechanika: 5 kek kristaly → 1 arany kristaly + aktivalt pajzs
+- GameCompletePanel: a final dialog utan M gombra ter vissza a fomenube (nincs auto-timer, van ido a HUD tesztelesere)
+- Bugfixek: hullam-szamlalas, dialog-fazis atmenetek
+
+Ez a projekt elso vegigjatszhato tortenet-kore: megszolitas → gyujtes → hullamvedelem → visszateres → jutalom-pajzs → jatek vege.
