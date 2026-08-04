@@ -40,6 +40,27 @@ namespace VoyagerUnit.Systems
         }
 
         /// <summary>
+        /// Futásidőben lecseréli az adat-assetet, és az új maxHealth-re tölti fel az
+        /// életerőt. A <see cref="WaveManager"/> hívja közvetlenül a spawn után, hogy
+        /// ugyanaz a prefab jelenetenként más keménységgel jöhessen létre.
+        /// Null értéket figyelmen kívül hagy (a meglévő adat marad).
+        /// </summary>
+        /// <param name="newData">Az új EnemyData asset.</param>
+        public void SetEnemyData(EnemyData newData)
+        {
+            if (newData == null) return;
+
+            enemyData = newData;
+
+            // Teljes életerő az új adat alapján (a spawn utáni azonnali híváskor ez
+            // felülírja az Awake-ben beállított, prefab-alapú értéket)
+            currentHealth = newData.MaxHealth;
+
+            // A health bar így azonnal az új maximumhoz igazodik
+            OnHealthChanged?.Invoke(currentHealth, MaxHealth);
+        }
+
+        /// <summary>
         /// Sebzést okoz az ellenségnek. Halott állapotban nincs hatása.
         /// HP 0-ra csökkenésekor eseményt küld és megsemmisül (rövid késleltetéssel,
         /// hogy a feliratkozott eventek még lefussanak).

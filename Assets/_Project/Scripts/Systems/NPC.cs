@@ -47,6 +47,23 @@ namespace VoyagerUnit.Systems
         // A betöltendő főmenü-jelenet neve
         [SerializeField] private string mainMenuSceneName = "MainMenu";
 
+        [Header("Következő jelenet (bolygó-lánc)")]
+        // Ha üres, a final dialog után a régi útvonal fut: a popup után a főmenübe
+        // térünk vissza. Ha van értéke (pl. "Planet_02"), a popup utáni gombnyomás
+        // ezt a jelenetet tölti be — így fűzhetők láncba a bolygók.
+        [Tooltip("Üresen hagyva a final dialog a főmenübe visz (régi viselkedés). " +
+                 "Kitöltve (pl. 'Planet_02') ezt a jelenetet tölti be helyette.")]
+        [SerializeField] private string nextSceneName = "";
+
+        // Ha igaz, nincs popup és gombnyomás: a final dialog után automatikusan
+        // átvált a nextSceneName jelenetre. Csak kitöltött nextSceneName mellett hat.
+        [Tooltip("Ha be van pipálva, a következő jelenet magától betöltődik " +
+                 "(gombnyomás nélkül), autoLoadDelay másodperc múlva.")]
+        [SerializeField] private bool autoLoadNextScene = false;
+
+        [Tooltip("Az automatikus jelenetváltás késleltetése másodpercben.")]
+        [SerializeField] private float autoLoadDelay = 2f;
+
         [Header("Final reward")]
         // A sárga (arany) kristály típus, amit jutalomként kap a játékos
         [SerializeField] private ResourceData goldenCrystalResource;
@@ -62,6 +79,13 @@ namespace VoyagerUnit.Systems
 
         // A final dialog után aktiváljuk-e a pajzsot
         [SerializeField] private bool activateShieldOnFinal = true;
+
+        // Fegyver-upgrade jutalom. Ha be van állítva, a final dialog után a játékos
+        // PlayerWeapon komponense erre a fegyverre vált. Üresen hagyva (null) nem
+        // nyúlunk a fegyverhez — így a Planet_01 viselkedése változatlan.
+        [Tooltip("Opcionális fegyver-jutalom a final dialog után (pl. BigBullet). " +
+                 "Üresen hagyva a játékos fegyvere nem változik.")]
+        [SerializeField] private WeaponData weaponReward;
 
         // A "GAME COMPLETE" popup panel, ami a final dialog után jelenik meg.
         // Nullable: ha nincs beállítva, csak Debug.Log jelzi az M gomb várakozást.
@@ -147,13 +171,19 @@ namespace VoyagerUnit.Systems
 
         private void Update()
         {
-            // A final dialog után az M gomb visz vissza a főmenübe (nincs auto-timer,
-            // hogy legyen idő a pajzs / arany kristály HUD tesztelésére)
+            // A final dialog után az M gomb lép tovább (nincs auto-timer, hogy legyen
+            // idő a pajzs / arany kristály HUD tesztelésére). Ha van beállítva következő
+            // bolygó, oda megyünk — különben a régi útvonalon a főmenübe.
             if (waitingForFinalInput)
             {
                 Keyboard kbFinal = Keyboard.current;
                 if (kbFinal != null && kbFinal.mKey.wasPressedThisFrame)
-                    LoadMainMenu();
+                {
+                    if (!string.IsNullOrEmpty(nextSceneName))
+                        LoadNextScene();
+                    else
+                        LoadMainMenu();
+                }
 
                 return; // ilyenkor más NPC-interakciót nem kezelünk
             }
@@ -250,14 +280,36 @@ namespace VoyagerUnit.Systems
                         shield.ActivateShield();
                 }
 
-                // 4. "GAME COMPLETE" popup + M gomb várakozás (nincs auto-timer),
-                //    hogy legyen idő megnézni a pajzs és arany kristály HUD-ot.
-                if (returnToMainMenuAfterFinal && !string.IsNullOrEmpty(mainMenuSceneName))
+                // 4. Fegyver-upgrade jutalom (opcionális — null esetén kimarad)
+                if (weaponReward != null)
+                {
+                    PlayerWeapon weapon = FindPlayerWeapon();
+                    if (weapon != null)
+                        weapon.SetCurrentWeapon(weaponReward);
+                }
+
+                // 5. Lezárás. Három lehetséges útvonal:
+                //    a) automatikus jelenetváltás (autoLoadNextScene + nextSceneName)
+                //    b) popup + M gomb → a következő bolygó (nextSceneName)
+                //    c) popup + M gomb → főmenü (RÉGI, Planet_01 útvonal)
+                bool hasNextScene = !string.IsNullOrEmpty(nextSceneName);
+
+                if (hasNextScene && autoLoadNextScene)
+                {
+                    Invoke(nameof(LoadNextScene), autoLoadDelay);
+                    return;
+                }
+
+                // Popup + gombnyomás várakozás (nincs auto-timer), hogy legyen idő
+                // megnézni a pajzs / arany kristály / fegyver HUD-ot.
+                if (hasNextScene || (returnToMainMenuAfterFinal && !string.IsNullOrEmpty(mainMenuSceneName)))
                 {
                     if (finalCompletePopup != null)
                         finalCompletePopup.SetActive(true);
                     else
-                        Debug.Log("[NPC] Press M to return to Main Menu");
+                        Debug.Log(hasNextScene
+                            ? $"[NPC] Press M to continue to {nextSceneName}"
+                            : "[NPC] Press M to return to Main Menu");
 
                     waitingForFinalInput = true;
                 }
@@ -304,10 +356,26 @@ namespace VoyagerUnit.Systems
             return player != null ? player.GetComponent<PlayerShield>() : null;
         }
 
-        // Betölti a főmenü jelenetet (késleltetett Invoke hívja a final dialog után)
+        // Megkeresi a játékos PlayerWeapon komponensét a "Player" tag alapján
+        private PlayerWeapon FindPlayerWeapon()
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            return player != null ? player.GetComponent<PlayerWeapon>() : null;
+        }
+
+        // Betölti a főmenü jelenetet (a final dialog utáni M gombra)
         private void LoadMainMenu()
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(mainMenuSceneName);
+        }
+
+        // Betölti a következő bolygó jelenetét (nextSceneName)
+        private void LoadNextScene()
+        {
+            if (string.IsNullOrEmpty(nextSceneName)) return;
+
+            Debug.Log($"[NPC] Loading next scene: {nextSceneName}");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneName);
         }
     }
 }

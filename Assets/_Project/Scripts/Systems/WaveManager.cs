@@ -21,6 +21,12 @@ namespace VoyagerUnit.Systems
         [Tooltip("A pályán elhelyezett fix spawn pontok (jellemzően 5 db).")]
         [SerializeField] private EnemySpawnPoint[] spawnPoints;
 
+        [Header("Enemy Override (opcionális)")]
+        [Tooltip("Ha be van állítva, felülírja az Enemy prefab-ba beépített EnemyData-t. " +
+                 "Így ugyanaz a prefab különböző paraméterekkel spawn-olható (pl. Planet_02 nehezebb ellenségei). " +
+                 "Üresen hagyva a prefab saját EnemyData-ja marad érvényben.")]
+        [SerializeField] private EnemyData overrideEnemyData = null;
+
         [Header("Wave Sizes")]
         [SerializeField] private int firstWaveCount = 2;    // első hullám mérete
         [SerializeField] private int secondWaveCount = 3;   // második hullám mérete
@@ -162,6 +168,11 @@ namespace VoyagerUnit.Systems
                 GameObject enemy = Instantiate(enemyPrefab, sp.transform.position, Quaternion.identity);
                 aliveEnemies.Add(enemy);
 
+                // Opcionális felülírás: ha a jelenetben más paraméterezésű ellenséget kérünk
+                // (pl. Planet_02 keményebb Fighter-e), a prefab EnemyData-ját lecseréljük.
+                // overrideEnemyData == null esetén ez a blokk kimarad → a prefab default marad.
+                ApplyEnemyDataOverride(enemy);
+
                 // DEBUG: minden létrehozás után az aktuális élő létszám
                 Debug.Log($"[WaveManager] Enemy spawned. Alive: {aliveEnemies.Count}");
 
@@ -172,6 +183,22 @@ namespace VoyagerUnit.Systems
 
                 yield return new WaitForSeconds(delayBetweenSpawns);
             }
+        }
+
+        // Ráteszi a jelenet-specifikus EnemyData-t a frissen spawn-olt ellenségre.
+        // Ha nincs override beállítva, nem nyúl hozzá semmihez (Planet_01 útvonal).
+        private void ApplyEnemyDataOverride(GameObject enemy)
+        {
+            if (overrideEnemyData == null || enemy == null) return;
+
+            EnemyAI ai = enemy.GetComponent<EnemyAI>();
+            if (ai != null) ai.SetEnemyData(overrideEnemyData);
+
+            // A Health-et az AI után állítjuk: itt áll be a teljes HP az új maxHealth-re
+            EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+            if (health != null) health.SetEnemyData(overrideEnemyData);
+
+            Debug.Log($"[WaveManager] Enemy data overridden with '{overrideEnemyData.name}'.");
         }
 
         // Egy ellenség halálakor kiveszi a listából és jelez a feliratkozóknak

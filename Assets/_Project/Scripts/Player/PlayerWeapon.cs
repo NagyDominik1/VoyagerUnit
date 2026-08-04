@@ -18,6 +18,25 @@ namespace VoyagerUnit.Player
 
         private float cooldownTimer; // hátralévő cooldown idő
 
+        /// <summary>Az aktuálisan felszerelt fegyver adatai (null, ha nincs fegyver).</summary>
+        public WeaponData CurrentWeapon => currentWeapon;
+
+        /// <summary>
+        /// Futásidőben lecseréli az aktív fegyvert — pl. küldetés-jutalomként kapott
+        /// upgrade esetén (lásd <see cref="VoyagerUnit.Systems.NPC"/> weaponReward mezőjét).
+        /// Null értéket figyelmen kívül hagy, hogy a játékos ne maradhasson fegyver nélkül.
+        /// </summary>
+        /// <param name="newWeapon">Az új fegyver adat-assetje.</param>
+        public void SetCurrentWeapon(WeaponData newWeapon)
+        {
+            if (newWeapon == null) return;
+
+            currentWeapon = newWeapon;
+            cooldownTimer = 0f; // az új fegyverrel azonnal lehet lőni
+
+            Debug.Log($"[PlayerWeapon] Weapon changed to '{newWeapon.WeaponName}'.");
+        }
+
         private void Update()
         {
             // Cooldown visszaszámlálás

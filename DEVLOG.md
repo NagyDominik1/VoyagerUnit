@@ -96,3 +96,30 @@ Ez a pont, amikor a projekt "Unity Play-bol inditott jelenet" helyett igazi jate
 - Bugfixek: hullam-szamlalas, dialog-fazis atmenetek
 
 Ez a projekt elso vegigjatszhato tortenet-kore: megszolitas → gyujtes → hullamvedelem → visszateres → jutalom-pajzs → jatek vege.
+
+## 2026-08-04 — Sprint 6 Day 1 — **Planet_02 support: override-ok es bolygo-lanc**
+
+**MILESTONE: A kodbazis felkeszult a masodik bolygora — egyetlen Planet_01 viselkedes valtozasa nelkul.**
+
+Vezerelv: NEM irunk `if (sceneName == "Planet_02")` tipusu elagazast. Helyette
+parameterezheto override mezoket kapnak a meglevo scriptek, es az Inspectorban
+kulonul el a ket bolygo viselkedese. Minden uj mezo alapertelmezese a REGI
+viselkedest tartja meg (ures string / null / false).
+
+- `WaveManager.overrideEnemyData` (EnemyData, default null): spawn utan felulirja a
+  prefab EnemyData-jat → ugyanaz az Enemy_Fighter prefab bolygonkent mas kemenyseggel
+- `EnemyAI.SetEnemyData(EnemyData)`: futasideju adat-csere
+- `EnemyHealth.SetEnemyData(EnemyData)`: adat-csere + teljes HP az uj maxHealth-re,
+  `OnHealthChanged` esemennyel (a health bar azonnal az uj maximumhoz igazodik)
+- `NPC.nextSceneName` (string, default ""): a final dialog utan a kovetkezo bolygo
+  toltodik be a fomenu helyett → igy fuzhetok lancba a palyak
+- `NPC.autoLoadNextScene` + `autoLoadDelay`: opcionalis automatikus jelenetvaltas
+  (alapbol ki — marad a popup + M gomb, hogy legyen ido a jutalom-HUD megnezesere)
+- `NPC.weaponReward` (WeaponData, default null): fegyver-upgrade jutalom a final dialog utan
+- `PlayerWeapon.SetCurrentWeapon(WeaponData)` + `CurrentWeapon` property: futasideju fegyvercsere
+- Uj `SceneStartPopup.cs` (UI): jelenet-indito felirat DOTween fade-in/out-tal,
+  F gombbal azonnal bezarhato — pl. "Talald meg a bolygo tabornokat!"
+
+**Nyitott kerdes:** az `Inventory` NEM perzisztens (jelenetenkent ujra letrejovo Dictionary),
+igy az arany kristaly jelenleg nem jut at Planet_01-rol Planet_02-re. A Planet_02 story
+(arany kristaly → BigBullet csere) ehhez perzisztens inventoryt vagy kezdo-keszletet igenyel.

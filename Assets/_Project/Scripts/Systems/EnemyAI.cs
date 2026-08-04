@@ -60,6 +60,19 @@ namespace VoyagerUnit.Systems
         /// <summary>Az ellenség adat-assetje — a fegyver innen olvassa a paramétereket.</summary>
         public EnemyData EnemyData => enemyData;
 
+        /// <summary>
+        /// Futásidőben lecseréli az ellenség adat-assetjét. Így ugyanaz a prefab
+        /// jelenetenként más paraméterekkel (HP, sebesség, sebzés) spawn-olható —
+        /// lásd <see cref="WaveManager"/> overrideEnemyData mezőjét.
+        /// Null értéket figyelmen kívül hagy, hogy a meglévő adat ne veszhessen el.
+        /// </summary>
+        /// <param name="newData">Az új EnemyData asset.</param>
+        public void SetEnemyData(EnemyData newData)
+        {
+            if (newData == null) return;
+            enemyData = newData;
+        }
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
