@@ -11,6 +11,28 @@ namespace VoyagerUnit.Systems
     [DisallowMultipleComponent]
     public class Inventory : MonoBehaviour
     {
+        /// <summary>
+        /// Egy induló erőforrás-tétel: milyen típusból mennyit kapjon a játékos
+        /// a jelenet indulásakor.
+        /// </summary>
+        [System.Serializable]
+        public struct StartingResource
+        {
+            public ResourceData resource;
+            public int amount;
+        }
+
+        // --- Inspector mezők ---
+
+        [Header("Kezdő készlet (opcionális)")]
+        // A jelenet indulásakor automatikusan hozzáadott erőforrások. Üresen hagyva
+        // (alapértelmezés) üres inventoryval indul a játékos — ez a Planet_01 útvonala.
+        // Használat: a második bolygón a Planet_01-en megszerzett arany kristállyal
+        // érkezik a drón, mivel az Inventory nem éli túl a jelenetváltást.
+        [Tooltip("A jelenet indulásakor kapott erőforrások (pl. Planet_02: 1 arany kristály). " +
+                 "Üresen hagyva a játékos üres inventoryval indul.")]
+        [SerializeField] private StartingResource[] startingResources;
+
         // --- Belső tároló ---
 
         // ResourceData-nként tároljuk a darabszámot
@@ -29,6 +51,17 @@ namespace VoyagerUnit.Systems
         private void Awake()
         {
             resources = new Dictionary<ResourceData, int>();
+        }
+
+        private void Start()
+        {
+            // A kezdő készletet Start-ban adjuk hozzá, hogy a HUD-ok OnEnable-ben már
+            // fel legyenek iratkozva az OnInventoryChanged eseményre.
+            // Üres tömb esetén ez a ciklus nem fut le → változatlan (Planet_01) viselkedés.
+            if (startingResources == null) return;
+
+            foreach (StartingResource item in startingResources)
+                AddResource(item.resource, item.amount);
         }
 
         // -------------------------------------------------------

@@ -120,6 +120,8 @@ viselkedest tartja meg (ures string / null / false).
 - Uj `SceneStartPopup.cs` (UI): jelenet-indito felirat DOTween fade-in/out-tal,
   F gombbal azonnal bezarhato — pl. "Talald meg a bolygo tabornokat!"
 
-**Nyitott kerdes:** az `Inventory` NEM perzisztens (jelenetenkent ujra letrejovo Dictionary),
-igy az arany kristaly jelenleg nem jut at Planet_01-rol Planet_02-re. A Planet_02 story
-(arany kristaly → BigBullet csere) ehhez perzisztens inventoryt vagy kezdo-keszletet igenyel.
+- `Inventory.startingResources` (StartingResource[], default ures): a jelenet indulasakor
+  kiosztott eroforrasok. Az Inventory nem eli tul a jelenetvaltast (jelenetenkent ujra
+  letrejovo Dictionary), ezert a Planet_02 dronja igy indul 1 arany kristallyal.
+  Logikailag helytallo: Planet_02-re csak az jut at, aki a Planet_01 final dialogjaban
+  megkapta a kristalyt. Ures tomb → Planet_01 valtozatlanul ures inventoryval indul.
