@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0da75addde2f9b44b4842e51f2e06af, type: 3}
+  m_Name: Dialog_Final_P2
+  m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
+  speakerName: "Bolyg\xF3 T\xE1bornoka"
+  dialogLines:
+  - "\xCDme, a jutalmad \u2014 a NAGY BULLET fegyver!"
+  - "Kett\u0151sen er\u0151s l\xF6v\xE9seket adhat le. Haszn\xE1ld b\xF6lcsen!"
+  - "Fantasztikus munka volt ma, pil\xF3ta."
+  - "Voyager Unit \u2014 k\xFCldet\xE9s teljes\xEDtve."
+  missionToGive: {fileID: 0}
+  isMissionCompleteDialog: 0

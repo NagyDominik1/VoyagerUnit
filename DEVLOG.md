@@ -125,3 +125,33 @@ viselkedest tartja meg (ures string / null / false).
   letrejovo Dictionary), ezert a Planet_02 dronja igy indul 1 arany kristallyal.
   Logikailag helytallo: Planet_02-re csak az jut at, aki a Planet_01 final dialogjaban
   megkapta a kristalyt. Ures tomb → Planet_01 valtozatlanul ures inventoryval indul.
+
+## 2026-08-10 — Sprint 6 Day 2 — **Tower defense + stats rendszer**
+
+**MILESTONE: A Planet_02 mas mufaj mint a Planet_01 — waypoint-koveto bomberek
+ellen vedjuk a bazist, a vegen statisztika-osszegzovel.**
+
+Uj scriptek:
+- `WaypointFollower.cs` — waypoint-lista menti mozgas + forgatas, az utolso pont
+  elereseig; `SetWaypoints()` runtime utvonal-csere, Scene-gizmo az utvonal rajzolasahoz
+- `PowerGenerator.cs` — a vedendo bazis kozos HP-ja (default 400), event-vezerelt
+- `BaseEntrance.cs` — trigger a bazis bejaratanal: az atjuto Bomber sebzi a generatort
+  es megsemmisul. A Rigidbody2D gyokeret torli, nem a collider objektumat (child hitbox biztos)
+- `GameStatsTracker.cs` — megolt ellensegek + eltelt ido; a statikus
+  `EnemyHealth.AnyEnemyDied` esemenyre iratkozik, igy a spawn-olt bomberek is szamitanak
+- `BaseHUD.cs` — bazis HP sav DOTween fill-lel, pusztulaskor piros villanas
+- `StatsResultPanel.cs` — jatek vegi osszegzo panel, sorok egymas utan usznak be
+
+Meglevo scriptek bovitese (mind backward compatible):
+- `EnemyHealth.AnyEnemyDied` — statikus `Action<EnemyHealth>` esemeny minden halalnal
+- `DialogData.weaponReward` — BARMELYIK dialog vegen adhato fegyver-jutalom (nem csak a zaronal)
+- `NPC.GrantDialogWeaponReward()` — minden dialog vegen ellenorzi a jutalmat
+- `NPC.statsResultPanel` + `gameStatsTracker` — ha a panel be van kotve, a zaro dialog
+  utan az jelenik meg a sima "GAME COMPLETE" popup helyett
+- `MissionData.waveManagerName` — kuldetesenkent mas WaveManager objektum inditasa nevvel
+- `MissionManager.ResolveWaveManager()` — nev alapjan keres, ES FEL IS IRATKOZIK az
+  `OnAllWavesCompleted` esemenyere (enelkul a masodik hullam-kuldetes sosem teljesulne)
+- `WaveManager.spawnPointWaypointMapping` — spawn pontonkent kulon utvonal a bombereknek
+
+Megjegyzes: a `TMP_Text.DOFade` nem hasznalhato, mert a DOTween TextMeshPro modulja
+nincs telepitve — helyette generikus `DOTween.To` animalja a szoveg alfajat.

@@ -23,6 +23,16 @@ namespace VoyagerUnit.Systems
         /// <summary>Akkor sül el, ha az ellenség meghal (HP 0-ra esik).</summary>
         public event Action OnEnemyDied;
 
+        /// <summary>
+        /// Globális esemény: BÁRMELYIK ellenség halálakor elsül, a paramétere az
+        /// elhunyt komponens. Statikus, ezért a futásidőben spawn-olt ellenségekre
+        /// (hullámok, bomberek) is működik anélkül, hogy egyenként fel kellene
+        /// iratkozni rájuk — a <see cref="GameStatsTracker"/> ezt használja.
+        /// FONTOS: a feliratkozóknak OnDisable-ben le KELL iratkozniuk, különben a
+        /// referenciájuk bennragad a jelenetváltás után.
+        /// </summary>
+        public static event Action<EnemyHealth> AnyEnemyDied;
+
         /// <summary>Aktuális életerő.</summary>
         public int CurrentHealth => currentHealth;
 
@@ -79,6 +89,9 @@ namespace VoyagerUnit.Systems
             {
                 // Halál — értesítjük a feliratkozókat (pl. health bar fade-out)
                 OnEnemyDied?.Invoke();
+
+                // Globális értesítés a statisztika-gyűjtőnek (és bármely más figyelőnek)
+                AnyEnemyDied?.Invoke(this);
 
                 // Rövid késleltetés, hogy az eventek (tween-ek) elinduljanak
                 Destroy(gameObject, 0.1f);

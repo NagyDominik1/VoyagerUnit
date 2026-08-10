@@ -91,6 +91,17 @@ namespace VoyagerUnit.Systems
         // Nullable: ha nincs beállítva, csak Debug.Log jelzi az M gomb várakozást.
         [SerializeField] private GameObject finalCompletePopup;
 
+        [Header("Stats lezárás (opcionális)")]
+        // Ha be van kötve, a final dialog után a statisztika-panel jelenik meg a
+        // sima "GAME COMPLETE" popup HELYETT. Null esetén a régi útvonal fut.
+        [Tooltip("Ha be van kötve, a záró dialog után ez a statisztika-panel jelenik meg " +
+                 "a finalCompletePopup helyett. Üresen hagyva a régi popup fut.")]
+        [SerializeField] private StatsResultPanel statsResultPanel;
+
+        // A statisztikák forrása. Csak a mérés leállításához kell itt — az adatokat
+        // maga a StatsResultPanel olvassa ki. Null esetén nem történik semmi.
+        [SerializeField] private GameStatsTracker gameStatsTracker;
+
         // Az interakciós gomb az új Input System Key enumából
         [SerializeField] private Key interactKey = Key.F;
 
@@ -238,6 +249,11 @@ namespace VoyagerUnit.Systems
             // Leiratkozás, hogy ne kapjunk dupla hívást más NPC dialogjainál sem
             dialogBox.OnDialogFinished -= HandleDialogFinished;
 
+            // Dialoghoz kötött fegyver-jutalom: BÁRMELYIK dialog végén adható, nem
+            // csak a záró beszélgetésnél. A régi DialogData assetekben ez a mező null,
+            // így Planet_01-en semmi sem történik.
+            GrantDialogWeaponReward(dialog);
+
             if (dialog == initialDialog)
             {
                 // 0. fázis vége: átadjuk az 1. küldetést (kristálygyűjtés).
@@ -288,10 +304,11 @@ namespace VoyagerUnit.Systems
                         weapon.SetCurrentWeapon(weaponReward);
                 }
 
-                // 5. Lezárás. Három lehetséges útvonal:
+                // 5. Lezárás. Négy lehetséges útvonal:
                 //    a) automatikus jelenetváltás (autoLoadNextScene + nextSceneName)
-                //    b) popup + M gomb → a következő bolygó (nextSceneName)
-                //    c) popup + M gomb → főmenü (RÉGI, Planet_01 útvonal)
+                //    b) statisztika-panel + M gomb (Planet_02)
+                //    c) popup + M gomb → a következő bolygó (nextSceneName)
+                //    d) popup + M gomb → főmenü (RÉGI, Planet_01 útvonal)
                 bool hasNextScene = !string.IsNullOrEmpty(nextSceneName);
 
                 if (hasNextScene && autoLoadNextScene)
@@ -299,6 +316,19 @@ namespace VoyagerUnit.Systems
                     Invoke(nameof(LoadNextScene), autoLoadDelay);
                     return;
                 }
+
+                // Statisztika-panel: ha be van kötve, a sima popup HELYETT ez jelenik meg.
+                // A mérés leállítását maga a panel végzi (Show → gameStats.StopTracking).
+                if (statsResultPanel != null)
+                {
+                    statsResultPanel.Show();
+                    waitingForFinalInput = true;
+                    return;
+                }
+
+                // Ha nincs panel, de van tracker, itt fagyasztjuk be az időt
+                if (gameStatsTracker != null)
+                    gameStatsTracker.StopTracking();
 
                 // Popup + gombnyomás várakozás (nincs auto-timer), hogy legyen idő
                 // megnézni a pajzs / arany kristály / fegyver HUD-ot.
@@ -354,6 +384,23 @@ namespace VoyagerUnit.Systems
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             return player != null ? player.GetComponent<PlayerShield>() : null;
+        }
+
+        // Ha a most befejezett dialoghoz tartozik fegyver-jutalom, átadja a játékosnak.
+        // Null jutalom esetén (minden régi DialogData asset) nem történik semmi.
+        private void GrantDialogWeaponReward(DialogData dialog)
+        {
+            if (dialog == null || dialog.WeaponReward == null) return;
+
+            PlayerWeapon weapon = FindPlayerWeapon();
+            if (weapon == null)
+            {
+                Debug.LogWarning("[NPC] A dialoghoz fegyver-jutalom tartozik, de nem található " +
+                                 "PlayerWeapon a 'Player' taggel jelölt objektumon.");
+                return;
+            }
+
+            weapon.SetCurrentWeapon(dialog.WeaponReward);
         }
 
         // Megkeresi a játékos PlayerWeapon komponensét a "Player" tag alapján

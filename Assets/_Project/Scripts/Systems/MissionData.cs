@@ -25,6 +25,16 @@ namespace VoyagerUnit.Systems
         // A küldetés típusa; a ResourceType/RequiredAmount csak CollectResource esetén releváns
         [SerializeField] private MissionGoalType goalType = MissionGoalType.CollectResource;
 
+        // Csak SurviveWave típusnál: melyik WaveManager GameObject-et indítsa el a
+        // MissionManager. Üresen hagyva (alapértelmezés) a MissionManager Inspectorban
+        // bekötött waveManager mezőjét használjuk — ez a Planet_01 útvonala.
+        // Több hullám-küldetést tartalmazó pályán (Planet_02: Wave1 + Wave2) küldetésenként
+        // külön WaveManager objektumra mutathatunk a nevével.
+        [Tooltip("Csak SurviveWave küldetésnél. A jelenetbeli WaveManager GameObject NEVE " +
+                 "(pl. 'WaveManager_P2_Wave1'). Üresen hagyva a MissionManager saját " +
+                 "waveManager hivatkozása fut.")]
+        [SerializeField] private string waveManagerName = "";
+
         [Header("General")]
         [SerializeField] private string title = "Első küldetés";
 
@@ -43,6 +53,12 @@ namespace VoyagerUnit.Systems
 
         /// <summary>A küldetés célja (gyűjtés / hullám túlélés / visszatérés).</summary>
         public MissionGoalType GoalType => goalType;
+
+        /// <summary>
+        /// A küldetéshez tartozó WaveManager GameObject neve, vagy üres string,
+        /// ha a MissionManager saját hivatkozását kell használni.
+        /// </summary>
+        public string WaveManagerName => waveManagerName;
 
         /// <summary>A küldetés megjelenítési neve.</summary>
         public string Title => title;

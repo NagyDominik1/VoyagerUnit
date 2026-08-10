@@ -14,6 +14,20 @@ namespace VoyagerUnit.Systems
     [DisallowMultipleComponent]
     public class WaveManager : MonoBehaviour
     {
+        /// <summary>
+        /// Egy spawn ponthoz tartozó útvonal. A tower defense pályán az innen induló
+        /// ellenségek ezt a waypoint-sorozatot követik a bázisig.
+        /// </summary>
+        [System.Serializable]
+        public class SpawnPointWaypoints
+        {
+            [Tooltip("Melyik spawn pontra vonatkozik ez az útvonal.")]
+            public EnemySpawnPoint spawnPoint;
+
+            [Tooltip("Az útvonal pontjai sorrendben; az utolsó a bázis bejárata.")]
+            public Transform[] waypoints;
+        }
+
         [Header("Spawn")]
         [Tooltip("Az Enemy_Fighter prefab, amit hullámonként példányosítunk.")]
         [SerializeField] private GameObject enemyPrefab;
@@ -26,6 +40,12 @@ namespace VoyagerUnit.Systems
                  "Így ugyanaz a prefab különböző paraméterekkel spawn-olható (pl. Planet_02 nehezebb ellenségei). " +
                  "Üresen hagyva a prefab saját EnemyData-ja marad érvényben.")]
         [SerializeField] private EnemyData overrideEnemyData = null;
+
+        [Header("Waypoint Paths (opcionális — tower defense)")]
+        [Tooltip("Spawn pontonként megadható útvonal. Ha egy spawn ponthoz van bejegyzés, " +
+                 "az onnan induló ellenség WaypointFollower komponense ezt az útvonalat kapja. " +
+                 "Üresen hagyva az ellenségek a saját AI-jukkal mozognak (Planet_01 viselkedés).")]
+        [SerializeField] private SpawnPointWaypoints[] spawnPointWaypointMapping;
 
         [Header("Wave Sizes")]
         [SerializeField] private int firstWaveCount = 2;    // első hullám mérete
@@ -173,6 +193,10 @@ namespace VoyagerUnit.Systems
                 // overrideEnemyData == null esetén ez a blokk kimarad → a prefab default marad.
                 ApplyEnemyDataOverride(enemy);
 
+                // Opcionális útvonal: a tower defense pályán a bomberek waypointokat
+                // követnek. Mapping nélkül ez a hívás nem csinál semmit.
+                ApplyWaypointPath(enemy, sp);
+
                 // DEBUG: minden létrehozás után az aktuális élő létszám
                 Debug.Log($"[WaveManager] Enemy spawned. Alive: {aliveEnemies.Count}");
 
@@ -199,6 +223,39 @@ namespace VoyagerUnit.Systems
             if (health != null) health.SetEnemyData(overrideEnemyData);
 
             Debug.Log($"[WaveManager] Enemy data overridden with '{overrideEnemyData.name}'.");
+        }
+
+        // Beállítja a spawn ponthoz tartozó útvonalat a frissen létrehozott ellenségen.
+        // Ha nincs mapping vagy nincs bejegyzés ehhez a ponthoz, nem történik semmi
+        // (Planet_01 útvonal: az ellenségek a saját EnemyAI-jukkal járőröznek).
+        private void ApplyWaypointPath(GameObject enemy, EnemySpawnPoint sp)
+        {
+            if (enemy == null || sp == null) return;
+            if (spawnPointWaypointMapping == null || spawnPointWaypointMapping.Length == 0) return;
+
+            // Megkeressük az ehhez a spawn ponthoz tartozó útvonalat
+            SpawnPointWaypoints match = null;
+            foreach (SpawnPointWaypoints entry in spawnPointWaypointMapping)
+            {
+                if (entry != null && entry.spawnPoint == sp)
+                {
+                    match = entry;
+                    break;
+                }
+            }
+
+            if (match == null || match.waypoints == null || match.waypoints.Length == 0) return;
+
+            WaypointFollower follower = enemy.GetComponent<WaypointFollower>();
+            if (follower == null)
+            {
+                Debug.LogWarning($"[WaveManager] A '{sp.name}' spawn ponthoz van útvonal beállítva, " +
+                                 "de a spawn-olt prefabon nincs WaypointFollower komponens.");
+                return;
+            }
+
+            follower.SetWaypoints(match.waypoints);
+            Debug.Log($"[WaveManager] Waypoint path assigned ({match.waypoints.Length} points) from '{sp.name}'.");
         }
 
         // Egy ellenség halálakor kiveszi a listából és jelez a feliratkozóknak

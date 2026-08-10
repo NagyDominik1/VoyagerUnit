@@ -24,6 +24,13 @@ namespace VoyagerUnit.Systems
         // True, ha ez egy "köszönöm" dialog egy már teljesített küldetéshez
         [SerializeField] private bool isMissionCompleteDialog = false;
 
+        // Opcionális fegyver-jutalom: ha be van állítva, a dialog VÉGÉN a játékos
+        // erre a fegyverre vált. Bármelyik dialoghoz köthető, nem csak a záróhoz.
+        // Üresen hagyva (alapértelmezés) a játékos fegyvere nem változik.
+        [Tooltip("Opcionális fegyver-jutalom a dialog végén (pl. BigBullet). " +
+                 "Üresen hagyva a játékos fegyvere nem változik.")]
+        [SerializeField] private WeaponData weaponReward;
+
         // --- Property getterek ---
 
         /// <summary>A beszélő megjelenítési neve.</summary>
@@ -37,5 +44,8 @@ namespace VoyagerUnit.Systems
 
         /// <summary>True, ha ez egy küldetés-teljesítést megköszönő dialog.</summary>
         public bool IsMissionCompleteDialog => isMissionCompleteDialog;
+
+        /// <summary>A dialog végén adott fegyver-jutalom, vagy null, ha nincs.</summary>
+        public WeaponData WeaponReward => weaponReward;
     }
 }

@@ -24,6 +24,11 @@ namespace VoyagerUnit.Systems
 
         private bool isCompleted;
 
+        // Ha egy küldetés név alapján egy MÁSIK WaveManager-t indított el (lásd
+        // MissionData.WaveManagerName), itt tartjuk számon, hogy annak a befejezés-
+        // eseményéről is le tudjunk iratkozni. Null, ha csak a beépített waveManager fut.
+        private WaveManager dynamicWaveManager;
+
         // --- Public állapot ---
 
         /// <summary>True, ha van aktív és még nem teljesített küldetés.</summary>
@@ -70,6 +75,9 @@ namespace VoyagerUnit.Systems
 
             if (waveManager != null)
                 waveManager.OnAllWavesCompleted -= HandleAllWavesCompleted;
+
+            // A név alapján megtalált WaveManager-ről is le kell iratkozni
+            UnsubscribeDynamicWaveManager();
         }
 
         private void Start()
@@ -108,13 +116,17 @@ namespace VoyagerUnit.Systems
             // A cél típusa dönti el, hogyan indul / követhető a küldetés
             if (mission.GoalType == MissionData.MissionGoalType.SurviveWave)
             {
-                // DEBUG: kiírjuk a waveManager állapotát AKKOR IS, ha null,
-                // hogy látsszon, ha a bekötés hiányzik ezen a példányon
-                Debug.Log($"[MissionManager] Calling WaveManager.StartWaves(), waveManager != null: {waveManager != null}");
+                // A küldetéshez tartozó WaveManager: vagy a név alapján megtalált
+                // (több hullám-küldetéses pálya), vagy a beépített hivatkozás.
+                WaveManager target = ResolveWaveManager(mission);
 
-                // Hullám-küldetés: azonnal indítjuk a wave szekvenciát
-                if (waveManager != null)
-                    waveManager.StartWaves();
+                // DEBUG: kiírjuk az állapotot AKKOR IS, ha null,
+                // hogy látsszon, ha a bekötés hiányzik ezen a példányon
+                Debug.Log($"[MissionManager] Calling WaveManager.StartWaves() on " +
+                          $"'{(target != null ? target.name : "null")}'.");
+
+                if (target != null)
+                    target.StartWaves();
             }
             else if (mission.GoalType == MissionData.MissionGoalType.CollectResource)
             {
@@ -128,6 +140,67 @@ namespace VoyagerUnit.Systems
             {
                 // ReturnToNPC: nincs számszerű progress — az NPC-vel beszélgetés zárja le
             }
+        }
+
+        // -------------------------------------------------------
+
+        /// <summary>
+        /// Kiválasztja a küldetéshez tartozó WaveManager-t. Ha a MissionData megad egy
+        /// nevet, a jelenetből keressük ki azt az objektumot; egyébként a beépített
+        /// <see cref="waveManager"/> hivatkozás marad (Planet_01 útvonala).
+        /// A talált példány befejezés-eseményére fel is iratkozunk, különben a
+        /// küldetés sosem teljesülne.
+        /// </summary>
+        private WaveManager ResolveWaveManager(MissionData mission)
+        {
+            // Nincs név → régi viselkedés, a beépített hivatkozás
+            if (mission == null || string.IsNullOrEmpty(mission.WaveManagerName))
+                return waveManager;
+
+            GameObject go = GameObject.Find(mission.WaveManagerName);
+            if (go == null)
+            {
+                Debug.LogWarning($"[MissionManager] Nem található '{mission.WaveManagerName}' nevű " +
+                                 "GameObject a jelenetben (aktív objektumok között keresünk). " +
+                                 "Visszaesünk a beépített waveManager hivatkozásra.");
+                return waveManager;
+            }
+
+            WaveManager found = go.GetComponent<WaveManager>();
+            if (found == null)
+            {
+                Debug.LogWarning($"[MissionManager] A '{mission.WaveManagerName}' objektumon nincs " +
+                                 "WaveManager komponens. Visszaesünk a beépített hivatkozásra.");
+                return waveManager;
+            }
+
+            // A beépített példányra már az OnEnable-ben feliratkoztunk — ne duplázzuk
+            if (found == waveManager)
+                return found;
+
+            // Váltás egy másik WaveManager-re: a korábbiról leiratkozunk, az újra fel.
+            // Enélkül a hullám lezárulása sosem érkezne meg ide, és a küldetés
+            // örökre aktív maradna.
+            if (dynamicWaveManager != found)
+            {
+                UnsubscribeDynamicWaveManager();
+
+                dynamicWaveManager = found;
+                dynamicWaveManager.OnAllWavesCompleted += HandleAllWavesCompleted;
+
+                Debug.Log($"[MissionManager] Subscribed to WaveManager '{found.name}'.");
+            }
+
+            return found;
+        }
+
+        // Leiratkozás a név alapján megtalált WaveManager befejezés-eseményéről
+        private void UnsubscribeDynamicWaveManager()
+        {
+            if (dynamicWaveManager == null) return;
+
+            dynamicWaveManager.OnAllWavesCompleted -= HandleAllWavesCompleted;
+            dynamicWaveManager = null;
         }
 
         // -------------------------------------------------------

@@ -504,6 +504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2486dc56b064944f8cdaab60fa1e786, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.Inventory
+  startingResources: []
 --- !u!114 &95563066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5965,6 +5966,7 @@ MonoBehaviour:
   - {fileID: 463484695}
   - {fileID: 871908113}
   - {fileID: 72658144}
+  overrideEnemyData: {fileID: 0}
   firstWaveCount: 2
   secondWaveCount: 3
   delayBetweenSpawns: 1.5
@@ -68135,7 +68137,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Nyomd meg az [M] gombot a f\u0151men\xFCbe visszal\xE9p\xE9shez"
+  m_text: "M \u2014 Tov\xE1bb a k\xF6vetkez\u0151 bolyg\xF3ra"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -85587,11 +85589,15 @@ MonoBehaviour:
   finalDialog: {fileID: 11400000, guid: 994d778cceb8b464aaa8c850d1e64990, type: 2}
   returnToMainMenuAfterFinal: 1
   mainMenuSceneName: MainMenu
+  nextSceneName: Planet_02
+  autoLoadNextScene: 0
+  autoLoadDelay: 2
   goldenCrystalResource: {fileID: 11400000, guid: a016a6679d35622438c1e50c2fac5e89, type: 2}
   goldenCrystalReward: 1
   crystalToTradeIn: {fileID: 11400000, guid: d2535498d861163478735f99d9913582, type: 2}
   crystalsRequired: 5
   activateShieldOnFinal: 1
+  weaponReward: {fileID: 0}
   finalCompletePopup: {fileID: 0}
   interactKey: 20
 --- !u!1 &1842832925
