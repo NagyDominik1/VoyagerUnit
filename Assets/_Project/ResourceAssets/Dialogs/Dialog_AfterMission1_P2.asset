@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
   speakerName: "Bolyg\xF3 T\xE1bornoka"
   dialogLines:
-  - "HIHETETLEN! Elint\xE9zted mind az ellens\xE9get!"
-  - "Ilyen pil\xF3t\xE1t m\xE9g nem l\xE1ttam. T\xE9rj vissza hozz\xE1m a jutalmad\xE9rt."
-  - "M\xE1r k\xE9sz\xEDtem is az \xFAj fegyveredet!"
-  missionToGive: {fileID: 11400000, guid: cba3d949ad2f5fe4785b6338bc9f5d1c, type: 2}
+  - "Kiv\xE1l\xF3 els\u0151 k\xF6r! De l\xE1tom nehezen boldogulsz."
+  - "\xCDme, itt egy er\u0151sebb fegyver \u2014 a BIG BULLET!"
+  - "K\xE9tszeres sebz\xE9s! Haszn\xE1ld b\xF6lcsen."
+  - "K\xE9sz\xFClj, j\xF6n a M\xC1SODIK t\xE1mad\xE1s \u2014 m\xE9g nagyobb!"
+  missionToGive: {fileID: 11400000, guid: 2197399a317329344b9fb4b195675a21, type: 2}
   isMissionCompleteDialog: 1
+  weaponReward: {fileID: 11400000, guid: 2f4c9243aa0cf894396673a0d0e7e09f, type: 2}

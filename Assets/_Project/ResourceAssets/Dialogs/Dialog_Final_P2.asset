@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
   speakerName: "Bolyg\xF3 T\xE1bornoka"
   dialogLines:
-  - "\xCDme, a jutalmad \u2014 a NAGY BULLET fegyver!"
-  - "Kett\u0151sen er\u0151s l\xF6v\xE9seket adhat le. Haszn\xE1ld b\xF6lcsen!"
-  - "Fantasztikus munka volt ma, pil\xF3ta."
-  - "Voyager Unit \u2014 k\xFCldet\xE9s teljes\xEDtve."
+  - "Legend\xE1s munka, pil\xF3ta."
+  - "A bolyg\xF3 biztons\xE1gban van. \xCDme, a jelent\xE9sed:"
   missionToGive: {fileID: 0}
   isMissionCompleteDialog: 0
+  weaponReward: {fileID: 0}

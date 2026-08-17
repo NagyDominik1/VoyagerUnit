@@ -155,3 +155,24 @@ Meglevo scriptek bovitese (mind backward compatible):
 
 Megjegyzes: a `TMP_Text.DOFade` nem hasznalhato, mert a DOTween TextMeshPro modulja
 nincs telepitve — helyette generikus `DOTween.To` animalja a szoveg alfajat.
+
+## 2026-08-17 — Sprint 6 Day 3 — **Planet_02 kesz: tower defense teljes story loop**
+
+**MILESTONE: A masodik bolygo vegigjatszhato — waypoint-koveto bomber-hullamok,
+kozos generator-HP, fegyver-jutalom es statisztika-zaras.**
+
+- `Bomber_P2` prefab a Kla'ed Battlecruiser sprite-tal, sajat `BomberData` EnemyData asset-tel
+- 2 WaveManager a jelenetben: Wave1 (3 bomber), Wave2 (4 bomber) — kuldetesenkent
+  kulon inditva a `MissionData.waveManagerName` mezovel
+- Waypoint utvonalak kiepitve: 5 pontos bal oldali es 3 pontos jobb oldali utvonal,
+  spawn pontonkent hozzarendelve (`spawnPointWaypointMapping`)
+- Kozos 400 HP-s `PowerGenerator` 2 `BaseEntrance` triggerrel — barmelyik bejaraton
+  atjuto bomber ugyanazt a generatort sebzi
+- BigBullet fegyver-jutalom kuldetes kozben (`DialogData.weaponReward`) — szandekos
+  power spike a masodik hullam elott
+- `StatsResultPanel` zaro kepernyo: megolt ellensegek + eltelt ido a final dialog utan
+- `SceneStartPopup`: "Talald meg a Kiralyt!" jelenet-indito felirat
+- Uj asset-ek: `Dialog_AfterMission2_P2`, `ssMission_Wave1_P2`, `ssMission_Wave2_P2`
+  (a regi osszevont `Mission_Wave_P2` helyett)
+
+Minden bovites backward compatible — a Planet_01 egyetlen sora sem valtozott.
