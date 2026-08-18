@@ -9330,8 +9330,9 @@ MonoBehaviour:
   - {fileID: 72658144}
   overrideEnemyData: {fileID: 0}
   spawnPointWaypointMapping: []
-  firstWaveCount: 2
-  secondWaveCount: 3
+  powerGenerator: {fileID: 0}
+  firstWaveCount: 4
+  secondWaveCount: 5
   delayBetweenSpawns: 1.5
   delayBetweenWaves: 4
 --- !u!4 &232087755
@@ -114880,6 +114881,7 @@ MonoBehaviour:
     - {fileID: 938581773}
     - {fileID: 1084415337}
     - {fileID: 211370047}
+  powerGenerator: {fileID: 0}
   firstWaveCount: 4
   secondWaveCount: 0
   delayBetweenSpawns: 1.5
@@ -115159,10 +115161,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.GameOverManager
   playerHealth: {fileID: 95563067}
+  powerGenerator: {fileID: 0}
   gameOverCanvasGroup: {fileID: 632317300}
   gameOverPanel: {fileID: 191745673}
   gameOverTitleText: {fileID: 1350014815}
   restartHintText: {fileID: 693952624}
+  gameOverTitle: 
+  baseDestroyedTitle: "B\xC1ZIS ELPUSZTULT"
+  playerDeathScene: Planet_01
+  baseDestroyScene: 
+  resetShieldOnPlayerDeath: 1
 --- !u!1 &532801112
 GameObject:
   m_ObjectHideFlags: 0
@@ -131014,6 +131022,7 @@ MonoBehaviour:
     - {fileID: 938581773}
     - {fileID: 1084415337}
     - {fileID: 211370047}
+  powerGenerator: {fileID: 0}
   firstWaveCount: 4
   secondWaveCount: 0
   delayBetweenSpawns: 1.5
@@ -131853,7 +131862,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 100}
+  m_SizeDelta: {x: 400, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1650360723
 MonoBehaviour:
@@ -131909,8 +131918,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -147526,7 +147535,8 @@ MonoBehaviour:
     - {fileID: 938581773}
     - {fileID: 1084415337}
     - {fileID: 211370047}
-  firstWaveCount: 3
+  powerGenerator: {fileID: 0}
+  firstWaveCount: 4
   secondWaveCount: 0
   delayBetweenSpawns: 1.5
   delayBetweenWaves: 0
@@ -147787,6 +147797,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1965079779}
   m_CullTransparentMesh: 1
+--- !u!1 &1992692362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1992692364}
+  - component: {fileID: 1992692363}
+  m_Layer: 0
+  m_Name: WaveManager_P2_Wave2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1992692363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992692362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffea52157ef36694fb90785920024350, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.WaveManager
+  enemyPrefab: {fileID: 4936194364095389974, guid: ffd0889d4f2d0284b95ee4aed7be439c, type: 3}
+  spawnPoints:
+  - {fileID: 339106256}
+  - {fileID: 685290077}
+  overrideEnemyData: {fileID: 11400000, guid: 1fbce1caa8376d145bc6ea0851644cbc, type: 2}
+  spawnPointWaypointMapping:
+  - spawnPoint: {fileID: 339106256}
+    waypoints:
+    - {fileID: 1020562430}
+    - {fileID: 532801113}
+    - {fileID: 619910198}
+    - {fileID: 1919737486}
+    - {fileID: 875753606}
+  - spawnPoint: {fileID: 685290077}
+    waypoints:
+    - {fileID: 938581773}
+    - {fileID: 1084415337}
+    - {fileID: 211370047}
+  powerGenerator: {fileID: 0}
+  firstWaveCount: 5
+  secondWaveCount: 0
+  delayBetweenSpawns: 1.5
+  delayBetweenWaves: 0
+--- !u!4 &1992692364
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992692362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.73453, y: -9.89568, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2074456411
 GameObject:
   m_ObjectHideFlags: 0
@@ -148291,6 +148368,7 @@ SceneRoots:
   - {fileID: 2134094481}
   - {fileID: 1463792240}
   - {fileID: 1910599094}
+  - {fileID: 1992692364}
   - {fileID: 81108538}
   - {fileID: 1465126418}
   - {fileID: 472521648}

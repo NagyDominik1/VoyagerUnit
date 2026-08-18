@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(git *)",
-      "mcp__ide__getDiagnostics"
+      "mcp__ide__getDiagnostics",
+      "Bash(grep -n -A 4 \"VoyagerUnit.Systems.MissionManager$\" Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(grep -n -A 3 \"VoyagerUnit.UI.MissionHUD$\" Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk 'NR>=147495 && NR<=147520' Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk 'NR>=147528 && NR<=147560' Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk 'NR>=147805 && NR<=147830' Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk 'NR>=147855 && NR<=147890' Assets/_Project/Scenes/Planet_02.unity)"
     ]
   }
 }

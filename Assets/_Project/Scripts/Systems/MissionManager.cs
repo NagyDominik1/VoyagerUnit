@@ -29,6 +29,12 @@ namespace VoyagerUnit.Systems
         // eseményéről is le tudjunk iratkozni. Null, ha csak a beépített waveManager fut.
         private WaveManager dynamicWaveManager;
 
+        // Az aktuális küldetéshez TÉNYLEGESEN elindított WaveManager. Több hullám-
+        // küldetéses pályán (Planet_02) egyszerre több WaveManager-re is fel vagyunk
+        // iratkozva (a beépített hivatkozásra + a név alapján megtaláltra), ezért a
+        // befejezés-jelzést ehhez kötjük. Null → nincs szűrés (régi viselkedés).
+        private WaveManager activeWaveManager;
+
         // --- Public állapot ---
 
         /// <summary>True, ha van aktív és még nem teljesített küldetés.</summary>
@@ -120,6 +126,9 @@ namespace VoyagerUnit.Systems
                 // (több hullám-küldetéses pálya), vagy a beépített hivatkozás.
                 WaveManager target = ResolveWaveManager(mission);
 
+                // Ehhez a példányhoz kötjük a küldetés lezárását
+                activeWaveManager = target;
+
                 // DEBUG: kiírjuk az állapotot AKKOR IS, ha null,
                 // hogy látsszon, ha a bekötés hiányzik ezen a példányon
                 Debug.Log($"[MissionManager] Calling WaveManager.StartWaves() on " +
@@ -164,6 +173,24 @@ namespace VoyagerUnit.Systems
                                  "GameObject a jelenetben (aktív objektumok között keresünk). " +
                                  "Visszaesünk a beépített waveManager hivatkozásra.");
                 return waveManager;
+            }
+
+            // Diagnosztika: ha több azonos nevű WaveManager van a jelenetben, a
+            // GameObject.Find találata esetleges — ilyenkor nem determinisztikus,
+            // melyik hullám indul el. A duplikátumot Unity-ben kell megszüntetni.
+            WaveManager[] allInScene = FindObjectsByType<WaveManager>(FindObjectsSortMode.None);
+            int sameNameCount = 0;
+            foreach (WaveManager wm in allInScene)
+            {
+                if (wm != null && wm.name == mission.WaveManagerName)
+                    sameNameCount++;
+            }
+
+            if (sameNameCount > 1)
+            {
+                Debug.LogWarning($"[MissionManager] {sameNameCount} db '{mission.WaveManagerName}' nevű " +
+                                 "WaveManager van a jelenetben — a GameObject.Find találata esetleges. " +
+                                 "Nevezd át vagy töröld a duplikátumot!");
             }
 
             WaveManager found = go.GetComponent<WaveManager>();
@@ -231,6 +258,19 @@ namespace VoyagerUnit.Systems
         {
             if (currentMission == null || isCompleted) return;
             if (currentMission.GoalType != MissionData.MissionGoalType.SurviveWave) return;
+
+            // Ha tudjuk, melyik WaveManager tartozik a küldetéshez, csak akkor fogadjuk
+            // el a jelzést, ha tényleg AZ zárult le. Enélkül egy másik, szintén feliratkozott
+            // WaveManager (pl. a jelenetben maradt régi példány) is teljesítené a küldetést.
+            if (activeWaveManager != null && !activeWaveManager.AllWavesFinished)
+            {
+                Debug.Log("[MissionManager] OnAllWavesCompleted figyelmen kívül hagyva — nem a " +
+                          $"küldetéshez tartozó ('{activeWaveManager.name}') WaveManager jelzett.");
+                return;
+            }
+
+            Debug.Log($"[MissionManager] Wave mission completed: {currentMission.name} " +
+                      $"(WaveManager: '{(activeWaveManager != null ? activeWaveManager.name : "built-in")}')");
 
             isCompleted = true;
             OnMissionCompleted?.Invoke(currentMission);

@@ -89,6 +89,10 @@ namespace VoyagerUnit.UI
         {
             if (mission == null) return;
 
+            // DEBUG: mit ír ki a HUD és melyik küldetésre
+            Debug.Log($"[MissionHUD] Mission assigned → title: '{mission.Title}', " +
+                      $"asset: {mission.name}, goal: {mission.GoalType}");
+
             currentMission = mission;
 
             if (panelRoot != null) panelRoot.SetActive(true);

@@ -120,6 +120,9 @@ namespace VoyagerUnit.UI
             // hogy az előző futásból ne maradjon aktív pajzs.
             PlayerShield.ResetPersistentState();
 
+            // Ugyanígy a statisztikákat is: az új futás 0 killel és 0:00 idővel induljon.
+            GameStatsTracker.ResetPersistentState();
+
             // AudioManager gomb kattanás (ha van a jelenetben)
             if (AudioManager.Instance != null)
                 AudioManager.Instance.PlayButtonClick();

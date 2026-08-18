@@ -47,6 +47,12 @@ namespace VoyagerUnit.Systems
                  "Üresen hagyva az ellenségek a saját AI-jukkal mozognak (Planet_01 viselkedés).")]
         [SerializeField] private SpawnPointWaypoints[] spawnPointWaypointMapping;
 
+        [Header("Base (opcionális — tower defense)")]
+        [Tooltip("A védendő bázis. Ha be van kötve, a hullám csak akkor számít teljesítettnek, " +
+                 "ha a bázis túlélte — az elpusztult bázis ágát a GameOverManager kezeli. " +
+                 "Üresen hagyva a hullám a bázis állapotától függetlenül lezárul (Planet_01 viselkedés).")]
+        [SerializeField] private PowerGenerator powerGenerator = null;
+
         [Header("Wave Sizes")]
         [SerializeField] private int firstWaveCount = 2;    // első hullám mérete
         [SerializeField] private int secondWaveCount = 3;   // második hullám mérete
@@ -93,7 +99,9 @@ namespace VoyagerUnit.Systems
         public void StartWaves()
         {
             // DEBUG: a wave-indítás állapota — melyik guard állítja meg (ha megáll)
-            Debug.Log($"[WaveManager] StartWaves called. isSpawning: {isSpawning}, IsWaveActive: {IsWaveActive}, enemyPrefab: {enemyPrefab != null}, spawnPoints count: {spawnPoints?.Length ?? 0}");
+            Debug.Log($"[WaveManager:{name}] StartWaves called. isSpawning: {isSpawning}, IsWaveActive: {IsWaveActive}, " +
+                      $"enemyPrefab: {enemyPrefab != null}, spawnPoints count: {spawnPoints?.Length ?? 0}, " +
+                      $"firstWaveCount: {firstWaveCount}, secondWaveCount: {secondWaveCount}");
 
             if (isSpawning || IsWaveActive) return;
             if (enemyPrefab == null || spawnPoints == null || spawnPoints.Length == 0) return;
@@ -111,6 +119,7 @@ namespace VoyagerUnit.Systems
             sequenceCompleted = false;
 
             // --- Első hullám ---
+            Debug.Log($"[WaveManager:{name}] WAVE 1 starting — spawning {firstWaveCount} enemies.");
             OnWaveStarted?.Invoke();
             yield return SpawnWave(firstWaveCount);
 
@@ -119,10 +128,14 @@ namespace VoyagerUnit.Systems
             while (CountAlive() > 0)
                 yield return null;
 
+            Debug.Log($"[WaveManager:{name}] WAVE 1 cleared. Waiting {delayBetweenWaves}s before WAVE 2 " +
+                      $"(secondWaveCount: {secondWaveCount}).");
+
             // Rövid szünet a hullámok között
             yield return new WaitForSeconds(delayBetweenWaves);
 
             // --- Második hullám ---
+            Debug.Log($"[WaveManager:{name}] WAVE 2 starting — spawning {secondWaveCount} enemies.");
             OnWaveStarted?.Invoke();
             yield return SpawnWave(secondWaveCount);
 
@@ -150,12 +163,25 @@ namespace VoyagerUnit.Systems
         }
 
         // Egyetlen, guard-olt zárási pont: pontosan egyszer sül el az OnAllWavesCompleted,
-        // csak akkor, ha már minden ellenség létrejött (isSpawning == false) és egyik sem él.
+        // csak akkor, ha már minden ellenség eltűnt (isSpawning == false és a lista üres).
+        // "Eltűnt" = meghalt VAGY átjutott a bázison — a bázison átjutókat a BaseEntrance
+        // semmisíti meg, így ők is kikerülnek a listából. A hullám teljesítéséhez tehát
+        // nem kell mindet megölni, csak a bázisnak kell túlélnie.
         private void TryCompleteSequence()
         {
             if (sequenceCompleted) return;      // már lezártuk
             if (isSpawning) return;             // még jön több ellenség
             if (aliveEnemies.Count > 0) return; // él még valaki
+
+            // A bázis elpusztult → ez nem teljesített hullám. Nem sütjük el az
+            // OnAllWavesCompleted-et; a "bázis elpusztult" ágat a GameOverManager kezeli.
+            // powerGenerator == null esetén ez a blokk kimarad (Planet_01 viselkedés).
+            if (powerGenerator != null && !powerGenerator.IsAlive)
+            {
+                sequenceCompleted = true;   // guard: ne fusson újra minden frame-ben
+                Debug.Log("[WaveManager] Base destroyed — wave sequence closed without completion.");
+                return;
+            }
 
             sequenceCompleted = true;
             AllWavesFinished = true;
