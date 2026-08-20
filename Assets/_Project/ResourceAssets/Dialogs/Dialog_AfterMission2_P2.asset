@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0da75addde2f9b44b4842e51f2e06af, type: 3}
   m_Name: Dialog_AfterMission2_P2
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
-  speakerName: "Bolyg\xF3 T\xE1bornoka"
+  speakerName: "Kir\xE1ly"
   dialogLines:
-  - "HIHETETLEN! Mindk\xE9t hull\xE1mot semleges\xEDtetted!"
-  - "Ilyen pil\xF3t\xE1t m\xE9g nem l\xE1ttam."
-  - "T\xE9rj vissza hozz\xE1m, a jutalmad\xE9rt."
+  - "Fantasztikus! Ilyen pil\xF3t\xE1t m\xE9g nem l\xE1ttam!"
+  - "Mindk\xE9t t\xE1mad\xE1st visszaverted!"
+  - "T\xE9rj vissza hozz\xE1m, \xFCnnepelj\xFCnk!"
   missionToGive: {fileID: 11400000, guid: cba3d949ad2f5fe4785b6338bc9f5d1c, type: 2}
   isMissionCompleteDialog: 1
   weaponReward: {fileID: 0}

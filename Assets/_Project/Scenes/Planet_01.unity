@@ -5832,7 +5832,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &218650232
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5967,6 +5967,8 @@ MonoBehaviour:
   - {fileID: 871908113}
   - {fileID: 72658144}
   overrideEnemyData: {fileID: 0}
+  spawnPointWaypointMapping: []
+  powerGenerator: {fileID: 0}
   firstWaveCount: 2
   secondWaveCount: 3
   delayBetweenSpawns: 1.5
@@ -67654,10 +67656,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.GameOverManager
   playerHealth: {fileID: 95563067}
+  powerGenerator: {fileID: 0}
   gameOverCanvasGroup: {fileID: 632317300}
   gameOverPanel: {fileID: 191745673}
   gameOverTitleText: {fileID: 1350014815}
   restartHintText: {fileID: 693952624}
+  gameOverTitle: "MEGHALT\xC1L - R = \xDAj j\xE1t\xE9k"
+  baseDestroyedTitle: "B\xC1ZIS ELPUSZTULT - R = \xDAjra pr\xF3b\xE1lod"
+  playerDeathScene: Planet_01
+  baseDestroyScene: 
+  resetShieldOnPlayerDeath: 1
 --- !u!1 &543617571
 GameObject:
   m_ObjectHideFlags: 0
@@ -68114,8 +68122,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 15, y: 550}
-  m_SizeDelta: {x: -70, y: 20}
+  m_AnchoredPosition: {x: 102.5, y: 550}
+  m_SizeDelta: {x: -245, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &717256070
 MonoBehaviour:
@@ -85599,6 +85607,8 @@ MonoBehaviour:
   activateShieldOnFinal: 1
   weaponReward: {fileID: 0}
   finalCompletePopup: {fileID: 0}
+  statsResultPanel: {fileID: 0}
+  gameStatsTracker: {fileID: 0}
   interactKey: 20
 --- !u!1 &1842832925
 GameObject:

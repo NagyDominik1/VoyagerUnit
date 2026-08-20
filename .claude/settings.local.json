@@ -8,7 +8,11 @@
       "Bash(awk 'NR>=147495 && NR<=147520' Assets/_Project/Scenes/Planet_02.unity)",
       "Bash(awk 'NR>=147528 && NR<=147560' Assets/_Project/Scenes/Planet_02.unity)",
       "Bash(awk 'NR>=147805 && NR<=147830' Assets/_Project/Scenes/Planet_02.unity)",
-      "Bash(awk 'NR>=147855 && NR<=147890' Assets/_Project/Scenes/Planet_02.unity)"
+      "Bash(awk 'NR>=147855 && NR<=147890' Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk 'NR>=147890 && NR<=147910' Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk NR>=147885 && NR<=147912 *)",
+      "Bash(sed -i 's/Debug\\\\.Log\\(\\\\$\\\\$\"/Debug.Log\\($\"/g; s/Debug\\\\.LogWarning\\(\\\\$\\\\$\"/Debug.LogWarning\\($\"/g' Assets/_Project/Scripts/Systems/WaveManager.cs)",
+      "Bash(grep -n '\\\\$\\\\$\"' Assets/_Project/Scripts/Systems/WaveManager.cs)"
     ]
   }
 }

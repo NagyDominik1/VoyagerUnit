@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0da75addde2f9b44b4842e51f2e06af, type: 3}
   m_Name: Dialog_AfterMission1_P2
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
-  speakerName: "Bolyg\xF3 T\xE1bornoka"
+  speakerName: "Kir\xE1ly"
   dialogLines:
-  - "Kiv\xE1l\xF3 els\u0151 k\xF6r! De l\xE1tom nehezen boldogulsz."
-  - "\xCDme, itt egy er\u0151sebb fegyver \u2014 a BIG BULLET!"
-  - "K\xE9tszeres sebz\xE9s! Haszn\xE1ld b\xF6lcsen."
-  - "K\xE9sz\xFClj, j\xF6n a M\xC1SODIK t\xE1mad\xE1s \u2014 m\xE9g nagyobb!"
+  - "Brav\xF3! T\xFAl\xE9lted az els\u0151 t\xE1mad\xE1st!"
+  - "De l\xE1tom nehezen boldogulsz a jelenlegi fegyvereddel."
+  - "\xCDme, itt egy er\u0151sebb \u2014 a BIG BULLET!"
+  - "K\xE9sz\xFClj, mert m\xE9g j\xF6nnek! Nagyobb t\xE1mad\xE1s k\xF6zeledik!"
   missionToGive: {fileID: 11400000, guid: 2197399a317329344b9fb4b195675a21, type: 2}
   isMissionCompleteDialog: 1
   weaponReward: {fileID: 11400000, guid: 2f4c9243aa0cf894396673a0d0e7e09f, type: 2}

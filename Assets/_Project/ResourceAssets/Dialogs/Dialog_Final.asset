@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
   speakerName: "B\xE1zis Parancsnok"
   dialogLines:
-  - "Fantasztikus munka volt ma, pil\xF3ta."
-  - "Pihenj most egyet, holnap folytatjuk a k\xFCldet\xE9seket."
-  - "Voyager Unit \u2014 kil\xE9p\xE9s a hang\xE1rba..."
+  - "Kiv\xE1l\xF3 munka, pil\xF3ta!"
+  - "\xCDme, egy ritka ARANY KRIST\xC1LYT kapt\xE1l cser\xE9be!"
+  - "Ez a KIR\xC1LY jelv\xE9nye \u2014 csak arannyal juthatsz be az udvar\xE1ba."
+  - "Menj a szomsz\xE9dos bolyg\xF3ra, keresd meg a Kir\xE1lyt!"
+  - "\u0150 majd tudja mit tegyen veled tov\xE1bb!"
   missionToGive: {fileID: 0}
   isMissionCompleteDialog: 0
+  weaponReward: {fileID: 0}

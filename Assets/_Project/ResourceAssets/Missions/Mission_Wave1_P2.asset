@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6f41035d77c99a4291c45883b17be96, type: 3}
-  m_Name: ssMission_Wave2_P2
+  m_Name: Mission_Wave1_P2
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.MissionData
   goalType: 1
-  waveManagerName: WaveManager_P2_Wave2
-  title: "M\xE1sodik t\xE1mad\xE1s!"
-  description: "M\xE9g egy nagy t\xE1mad\xE1s! Haszn\xE1ld az \xFAj fegyvert!"
+  waveManagerName: WaveManager_P2_Wave1
+  additionalWaveManagerNames:
+  - WaveManager_P2_Fighters
+  title: "Els\u0151 t\xE1mad\xE1s!"
+  description: "Az els\u0151 ellens\xE9ges hull\xE1m k\xF6zeledik!"
   requiredResource: {fileID: 0}
   requiredAmount: 0
-  completionMessage: "B\xE1zis megv\xE9dve!"
+  completionMessage: "Els\u0151 hull\xE1m semleges\xEDtve!"

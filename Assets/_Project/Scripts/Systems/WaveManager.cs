@@ -78,6 +78,7 @@ namespace VoyagerUnit.Systems
         private readonly List<GameObject> aliveEnemies = new List<GameObject>();
         private bool isSpawning;                 // true, amíg még jön több ellenség (mindkét hullám spawn-ja alatt)
         private bool sequenceCompleted;          // true, ha az OnAllWavesCompleted már elsült (egyszeri zárás)
+        private Coroutine sequenceRoutine;       // a futó WaveSequence, hogy újraindításkor leállítható legyen
 
         // --- Public állapot ---
 
@@ -90,25 +91,84 @@ namespace VoyagerUnit.Systems
         /// <summary>True, ha minden hullám lezárult (minden ellenség meghalt).</summary>
         public bool AllWavesFinished { get; private set; }
 
+        /// <summary>Az első hullám mérete (csak olvasható — diagnosztikához).</summary>
+        public int FirstWaveCount => firstWaveCount;
+
+        /// <summary>A második hullám mérete (csak olvasható — diagnosztikához).</summary>
+        public int SecondWaveCount => secondWaveCount;
+
         // -------------------------------------------------------
 
         /// <summary>
         /// Elindítja a wave szekvenciát: első hullám → szünet → második hullám.
-        /// Nem indul újra, ha épp fut egy szekvencia, vagy hiányzik a prefab/spawn pont.
+        /// Csak akkor lép ki üresen, ha hiányzik a prefab/spawn pont (konfigurációs hiba),
+        /// vagy ha ÉPP spawn folyik. Egy korábban már lezárult (vagy a túlélők miatt még
+        /// "aktív") szekvencia nem akadályozza az újraindítást — a <see cref="ResetSequenceState"/>
+        /// tiszta lappal indít.
         /// </summary>
         public void StartWaves()
         {
-            // DEBUG: a wave-indítás állapota — melyik guard állítja meg (ha megáll)
-            Debug.Log($"[WaveManager:{name}] StartWaves called. isSpawning: {isSpawning}, IsWaveActive: {IsWaveActive}, " +
-                      $"enemyPrefab: {enemyPrefab != null}, spawnPoints count: {spawnPoints?.Length ?? 0}, " +
-                      $"firstWaveCount: {firstWaveCount}, secondWaveCount: {secondWaveCount}");
+            // DEBUG: a wave-indítás állapota — melyik guard állítja meg (ha megáll).
+            // A LogTag tartalmazza az InstanceID-t is, így az azonos NEVŰ (duplikált)
+            // WaveManager objektumok megkülönböztethetők a Console-on.
+            // A második paraméter (context) miatt a Console-sorra kattintva a Unity
+            // kijelöli EZT a GameObject-et a Hierarchy-ben.
+            Debug.Log($"{LogTag} StartWaves called. isSpawning: {isSpawning}, IsWaveActive: {IsWaveActive}, " +
+                      $"enemyPrefab: {(enemyPrefab != null ? enemyPrefab.name : "null")}, " +
+                      $"spawnPoints count: {spawnPoints?.Length ?? 0}, " +
+                      $"waypointMapping entries: {spawnPointWaypointMapping?.Length ?? 0}, " +
+                      $"firstWaveCount: {firstWaveCount}, secondWaveCount: {secondWaveCount}", this);
 
-            if (isSpawning || IsWaveActive) return;
-            if (enemyPrefab == null || spawnPoints == null || spawnPoints.Length == 0) return;
+            // 1) Konfigurációs hiba: nincs mit spawnolni — ez az egyetlen "nem tudom
+            //    végrehajtani" eset, itt lépünk ki üresen.
+            if (enemyPrefab == null || spawnPoints == null || spawnPoints.Length == 0)
+            {
+                Debug.LogWarning($"{LogTag} StartWaves IGNORÁLVA — hiányzó enemyPrefab vagy spawn pont.", this);
+                return;
+            }
 
-            AllWavesFinished = false;
-            StartCoroutine(WaveSequence());
+            // 2) Ha ÉPP spawn folyik, ne indítsuk újra (védelem a duplikált hívás ellen).
+            //    Figyelem: itt szándékosan NEM nézzük az IsWaveActive-ot — az előző hullám
+            //    túlélői már nem blokkolják az új hullámot.
+            if (isSpawning)
+            {
+                Debug.LogWarning($"{LogTag} StartWaves IGNORÁLVA — épp spawn folyik " +
+                                 $"(alive: {aliveEnemies.Count}).", this);
+                return;
+            }
+
+            // 3) A reset MINDIG lefut → egy korábban lezárult szekvencia után is
+            //    indítható új hullám.
+            ResetSequenceState();
+
+            sequenceRoutine = StartCoroutine(WaveSequence());
         }
+
+        /// <summary>
+        /// Tiszta lapot csinál egy új szekvencia előtt: leállítja az esetleg még futó
+        /// előző szekvenciát, elengedi a korábbi hullám túlélőit (azok a jelenetben
+        /// maradnak, csak már nem ehhez a szekvenciához számítanak), és nullázza a
+        /// lezárás-jelzőket.
+        /// </summary>
+        private void ResetSequenceState()
+        {
+            // Az előző WaveSequence coroutine még futhat (pl. a "várjuk, hogy meghaljanak"
+            // fázisban). Ha nem állítanánk le, két szekvencia spawnolna párhuzamosan.
+            if (sequenceRoutine != null)
+            {
+                StopCoroutine(sequenceRoutine);
+                sequenceRoutine = null;
+            }
+
+            aliveEnemies.Clear();
+            isSpawning = false;
+            sequenceCompleted = false;
+            AllWavesFinished = false;
+        }
+
+        // Egységes log-előtag: név + InstanceID, hogy az azonos nevű objektumok
+        // szétválaszthatók legyenek a Console-on.
+        private string LogTag => $"[WaveManager:{name}#{GetInstanceID()}]";
 
         // -------------------------------------------------------
 
@@ -119,7 +179,7 @@ namespace VoyagerUnit.Systems
             sequenceCompleted = false;
 
             // --- Első hullám ---
-            Debug.Log($"[WaveManager:{name}] WAVE 1 starting — spawning {firstWaveCount} enemies.");
+            Debug.Log($"{LogTag} WAVE 1 starting — spawning {firstWaveCount} enemies.");
             OnWaveStarted?.Invoke();
             yield return SpawnWave(firstWaveCount);
 
@@ -128,14 +188,14 @@ namespace VoyagerUnit.Systems
             while (CountAlive() > 0)
                 yield return null;
 
-            Debug.Log($"[WaveManager:{name}] WAVE 1 cleared. Waiting {delayBetweenWaves}s before WAVE 2 " +
+            Debug.Log($"{LogTag} WAVE 1 cleared. Waiting {delayBetweenWaves}s before WAVE 2 " +
                       $"(secondWaveCount: {secondWaveCount}).");
 
             // Rövid szünet a hullámok között
             yield return new WaitForSeconds(delayBetweenWaves);
 
             // --- Második hullám ---
-            Debug.Log($"[WaveManager:{name}] WAVE 2 starting — spawning {secondWaveCount} enemies.");
+            Debug.Log($"{LogTag} WAVE 2 starting — spawning {secondWaveCount} enemies.");
             OnWaveStarted?.Invoke();
             yield return SpawnWave(secondWaveCount);
 
@@ -179,14 +239,14 @@ namespace VoyagerUnit.Systems
             if (powerGenerator != null && !powerGenerator.IsAlive)
             {
                 sequenceCompleted = true;   // guard: ne fusson újra minden frame-ben
-                Debug.Log("[WaveManager] Base destroyed — wave sequence closed without completion.");
+                Debug.Log($"{LogTag} Base destroyed — wave sequence closed without completion.");
                 return;
             }
 
             sequenceCompleted = true;
             AllWavesFinished = true;
 
-            Debug.Log("[WaveManager] All waves finished. Firing OnAllWavesCompleted event.");
+            Debug.Log($"{LogTag} All waves finished. Firing OnAllWavesCompleted event.");
             OnAllWavesCompleted?.Invoke();
         }
 
@@ -209,7 +269,7 @@ namespace VoyagerUnit.Systems
                 if (sp == null) continue;
 
                 // DEBUG: melyik ellenség jön melyik spawn pontra
-                Debug.Log($"[WaveManager] Spawning enemy {i + 1}/{count} at {sp?.name}");
+                Debug.Log($"{LogTag} Spawning enemy {i + 1}/{count} at {sp?.name}");
 
                 GameObject enemy = Instantiate(enemyPrefab, sp.transform.position, Quaternion.identity);
                 aliveEnemies.Add(enemy);
@@ -224,7 +284,7 @@ namespace VoyagerUnit.Systems
                 ApplyWaypointPath(enemy, sp);
 
                 // DEBUG: minden létrehozás után az aktuális élő létszám
-                Debug.Log($"[WaveManager] Enemy spawned. Alive: {aliveEnemies.Count}");
+                Debug.Log($"{LogTag} Enemy spawned. Alive: {aliveEnemies.Count}");
 
                 // Feliratkozás az ellenség halálára, hogy a listát karban tudjuk tartani
                 EnemyHealth eh = enemy.GetComponent<EnemyHealth>();
@@ -248,7 +308,7 @@ namespace VoyagerUnit.Systems
             EnemyHealth health = enemy.GetComponent<EnemyHealth>();
             if (health != null) health.SetEnemyData(overrideEnemyData);
 
-            Debug.Log($"[WaveManager] Enemy data overridden with '{overrideEnemyData.name}'.");
+            Debug.Log($"{LogTag} Enemy data overridden with '{overrideEnemyData.name}'.");
         }
 
         // Beállítja a spawn ponthoz tartozó útvonalat a frissen létrehozott ellenségen.
@@ -275,13 +335,13 @@ namespace VoyagerUnit.Systems
             WaypointFollower follower = enemy.GetComponent<WaypointFollower>();
             if (follower == null)
             {
-                Debug.LogWarning($"[WaveManager] A '{sp.name}' spawn ponthoz van útvonal beállítva, " +
+                Debug.LogWarning($"{LogTag} A '{sp.name}' spawn ponthoz van útvonal beállítva, " +
                                  "de a spawn-olt prefabon nincs WaypointFollower komponens.");
                 return;
             }
 
             follower.SetWaypoints(match.waypoints);
-            Debug.Log($"[WaveManager] Waypoint path assigned ({match.waypoints.Length} points) from '{sp.name}'.");
+            Debug.Log($"{LogTag} Waypoint path assigned ({match.waypoints.Length} points) from '{sp.name}'.");
         }
 
         // Egy ellenség halálakor kiveszi a listából és jelez a feliratkozóknak
@@ -292,7 +352,7 @@ namespace VoyagerUnit.Systems
             if (!aliveEnemies.Remove(enemy)) return;
 
             // DEBUG: hány ellenség maradt életben a halál után
-            Debug.Log($"[WaveManager] Enemy died. Alive remaining: {aliveEnemies.Count}");
+            Debug.Log($"{LogTag} Enemy died. Alive remaining: {aliveEnemies.Count}");
 
             OnEnemyKilled?.Invoke(aliveEnemies.Count);
 

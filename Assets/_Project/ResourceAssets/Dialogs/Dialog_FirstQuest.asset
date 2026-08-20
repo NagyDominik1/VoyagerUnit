@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
   speakerName: "B\xE1zis Parancsnok"
   dialogLines:
-  - "\xDCdv, pil\xF3ta! \xD6r\xFCl\xF6k, hogy itt vagy."
-  - "A bolyg\xF3 felsz\xEDn\xE9n krist\xE1lyokat tal\xE1lsz - gy\u0171jts \xF6ssze
-    5-\xF6t nekem!"
-  - "Ha k\xE9sz vagy, gyere vissza hozz\xE1m. Sz\xE1m\xEDtok r\xE1d!"
+  - "\xDCdv, pil\xF3ta! Nagy sz\xFCks\xE9gem van r\xE1d."
+  - "Az energia b\xE1zist megt\xE1madt\xE1k, gy\u0171jts 5 krist\xE1lyt!"
+  - "A krist\xE1lyokkal \xFAjra tudom aktiv\xE1lni a v\xE9delmi rendszert."
+  - "Siess, miel\u0151tt k\xE9s\u0151 lenne!"
   missionToGive: {fileID: 11400000, guid: 7970d44389725734d996ec7531af4ae1, type: 2}
   isMissionCompleteDialog: 0
+  weaponReward: {fileID: 0}

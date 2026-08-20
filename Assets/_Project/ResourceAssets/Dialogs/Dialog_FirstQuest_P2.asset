@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0da75addde2f9b44b4842e51f2e06af, type: 3}
   m_Name: Dialog_FirstQuest_P2
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
-  speakerName: "Bolyg\xF3 T\xE1bornoka"
+  speakerName: "Kir\xE1ly"
   dialogLines:
-  - "\xDCdv\xF6z\xF6llek, pil\xF3ta! \xD6r\xFCl\xF6k hogy ide vez\xE9relt az utad."
-  - "Van egy j\xF3 lehet\u0151s\xE9gem sz\xE1modra. Ha adsz nekem 1 arany krist\xE1lyt..."
-  - "...cser\xE9be kapsz egy k\xFCl\xF6nleges FEGYVERT! Nagyobb sebz\xE9s!"
-  - "De el\u0151bb: v\xE9dd meg a b\xE1zisomat egy t\xE1mad\xE1st\xF3l. K\xE9szen
-    \xE1llsz?"
+  - "\xC1h, arany krist\xE1lyt hozol! Ez ritka \xE9s \xE9rt\xE9kes."
+  - "Add ide, j\xF3 pil\xF3ta."
+  - "Szeretn\xE9l nekem szolg\xE1lni?"
+  - "Kiv\xE1l\xF3! \xC9pp j\xF3kor j\xF6tt\xE9l \u2014 MEGT\xC1MADT\xC1K A B\xC1ZISOMAT!"
+  - "Ez lesz az els\u0151 feladatod \u2014 v\xE9dd meg!"
   missionToGive: {fileID: 11400000, guid: a54764e0608d9ac4eae01cc075e8f38c, type: 2}
   isMissionCompleteDialog: 0
+  weaponReward: {fileID: 0}

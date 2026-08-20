@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
   speakerName: "B\xE1zis Parancsnok"
   dialogLines:
-  - "Hihetetlen, elint\xE9zted mindet!"
-  - "Nagyszer\u0171 munka volt, pil\xF3ta!"
-  - "T\xE9rj vissza hozz\xE1m, hogy megbesz\xE9lj\xFCk a folytat\xE1st."
+  - "Brav\xF3! T\xFAl\xE9lt\xFCk a t\xE1mad\xE1st!"
+  - "T\xE9rj vissza hozz\xE1m a jutalmad\xE9rt."
   missionToGive: {fileID: 11400000, guid: bcfd26345a0dedf4a920a061bcba853b, type: 2}
   isMissionCompleteDialog: 1
+  weaponReward: {fileID: 0}

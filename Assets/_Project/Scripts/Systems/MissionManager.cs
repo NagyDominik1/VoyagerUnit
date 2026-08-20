@@ -109,8 +109,14 @@ namespace VoyagerUnit.Systems
         /// <param name="mission">Az aktiválandó küldetés adatai.</param>
         public void AssignMission(MissionData mission)
         {
-            // DEBUG: a lánc belépési pontja — mit és milyen céllal kapunk
-            Debug.Log($"[MissionManager] AssignMission called with: {mission?.name}, GoalType: {mission?.GoalType}");
+            // DEBUG: a lánc belépési pontja — mit és milyen céllal kapunk, és pontosan
+            // MELYIK WaveManager neveket olvassuk ki az assetből
+            string extras = mission != null && mission.AdditionalWaveManagerNames != null
+                ? string.Join(", ", mission.AdditionalWaveManagerNames)
+                : "";
+            Debug.Log($"[MissionManager] AssignMission called with: {mission?.name}, GoalType: {mission?.GoalType}, " +
+                      $"waveManagerName: '{mission?.WaveManagerName}', " +
+                      $"additionalWaveManagerNames: [{extras}]");
 
             if (mission == null) return;
 
@@ -131,11 +137,18 @@ namespace VoyagerUnit.Systems
 
                 // DEBUG: kiírjuk az állapotot AKKOR IS, ha null,
                 // hogy látsszon, ha a bekötés hiányzik ezen a példányon
+                // Az InstanceID megmutatja, hogy azonos nevű duplikátumok közül
+                // PONTOSAN melyik példányt kaptuk el
                 Debug.Log($"[MissionManager] Calling WaveManager.StartWaves() on " +
-                          $"'{(target != null ? target.name : "null")}'.");
+                          $"'{(target != null ? target.name : "null")}'" +
+                          $"{(target != null ? $" #{target.GetInstanceID()}" : "")}.");
 
                 if (target != null)
                     target.StartWaves();
+
+                // Opcionális extra hullámok: csak elindítjuk őket, feliratkozás nélkül.
+                // Üres tömb (minden régi MissionData asset) esetén ez nem csinál semmit.
+                StartAdditionalWaveManagers(mission);
             }
             else if (mission.GoalType == MissionData.MissionGoalType.CollectResource)
             {
@@ -148,6 +161,45 @@ namespace VoyagerUnit.Systems
             else
             {
                 // ReturnToNPC: nincs számszerű progress — az NPC-vel beszélgetés zárja le
+            }
+        }
+
+        // -------------------------------------------------------
+
+        /// <summary>
+        /// Elindítja a küldetéshez megadott TOVÁBBI WaveManager-eket (pl. a bomber-hullámok
+        /// mellé egy Fighter-hullámot). Szándékosan NEM iratkozunk fel az
+        /// <see cref="WaveManager.OnAllWavesCompleted"/> eseményükre: a küldetést továbbra is
+        /// kizárólag a fő WaveManager zárja le, így az innen jövő ellenségeket nem kötelező
+        /// megölni. Üres/null lista esetén nem történik semmi (Planet_01 útvonala).
+        /// </summary>
+        private void StartAdditionalWaveManagers(MissionData mission)
+        {
+            string[] names = mission != null ? mission.AdditionalWaveManagerNames : null;
+            if (names == null || names.Length == 0) return;
+
+            foreach (string extraName in names)
+            {
+                if (string.IsNullOrEmpty(extraName)) continue;
+
+                GameObject go = GameObject.Find(extraName);
+                if (go == null)
+                {
+                    Debug.LogWarning($"[MissionManager] Additional WaveManager '{extraName}' nem található " +
+                                     "a jelenetben (aktív objektumok között keresünk) — kihagyva.");
+                    continue;
+                }
+
+                WaveManager wm = go.GetComponent<WaveManager>();
+                if (wm == null)
+                {
+                    Debug.LogWarning($"[MissionManager] A '{extraName}' objektumon nincs WaveManager " +
+                                     "komponens — kihagyva.");
+                    continue;
+                }
+
+                wm.StartWaves();
+                Debug.Log($"[MissionManager] Started additional WaveManager: {extraName}");
             }
         }
 
@@ -190,7 +242,19 @@ namespace VoyagerUnit.Systems
             {
                 Debug.LogWarning($"[MissionManager] {sameNameCount} db '{mission.WaveManagerName}' nevű " +
                                  "WaveManager van a jelenetben — a GameObject.Find találata esetleges. " +
-                                 "Nevezd át vagy töröld a duplikátumot!");
+                                 "Az alábbi sorokra KATTINTVA a Hierarchy-ben kijelölődik az adott objektum:");
+
+                // Duplikátumonként külön sor, context objektummal: a Console-ban rákattintva
+                // a Unity kijelöli a Hierarchy-ben pontosan azt a példányt. Így megtalálható,
+                // melyiken van a "jó" beállítás és melyiket kell törölni.
+                foreach (WaveManager wm in allInScene)
+                {
+                    if (wm == null || wm.name != mission.WaveManagerName) continue;
+
+                    Debug.LogWarning($"[MissionManager]   ↳ duplikátum #{wm.GetInstanceID()} — " +
+                                     $"firstWaveCount: {wm.FirstWaveCount}, secondWaveCount: {wm.SecondWaveCount}, " +
+                                     $"pozíció: {wm.transform.position}", wm);
+                }
             }
 
             WaveManager found = go.GetComponent<WaveManager>();

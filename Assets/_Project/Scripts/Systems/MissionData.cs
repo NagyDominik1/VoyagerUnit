@@ -35,6 +35,17 @@ namespace VoyagerUnit.Systems
                  "waveManager hivatkozása fut.")]
         [SerializeField] private string waveManagerName = "";
 
+        // Csak SurviveWave típusnál: TOVÁBBI WaveManager objektumok nevei, amiket a
+        // küldetés indulásakor szintén elindítunk (pl. a Planet_02 bomber-hullámai mellé
+        // egy Fighter-hullám extra veszélynek). Ezek CSAK spawn-olnak: a küldetés
+        // teljesítése továbbra is kizárólag a fő waveManager lezárulásán múlik, tehát
+        // az innen jövő ellenségeket nem kötelező kiirtani.
+        // Üres tömb (alapértelmezés) → semmi nem történik: ez a Planet_01 útvonala.
+        [Tooltip("Csak SurviveWave küldetésnél. További, egyszerre elindítandó WaveManager " +
+                 "GameObject-ek NEVEI. Ezek nem befolyásolják a küldetés teljesítését — " +
+                 "azt továbbra is a fenti waveManagerName zárja le. Üresen hagyva nem történik semmi.")]
+        [SerializeField] private string[] additionalWaveManagerNames = new string[0];
+
         [Header("General")]
         [SerializeField] private string title = "Első küldetés";
 
@@ -59,6 +70,13 @@ namespace VoyagerUnit.Systems
         /// ha a MissionManager saját hivatkozását kell használni.
         /// </summary>
         public string WaveManagerName => waveManagerName;
+
+        /// <summary>
+        /// További WaveManager objektumok nevei, amiket a küldetés indulásakor szintén
+        /// elindítunk. Üres tömb esetén nincs plusz hullám (alapértelmezés).
+        /// Ezek lezárulása NEM teljesíti a küldetést.
+        /// </summary>
+        public string[] AdditionalWaveManagerNames => additionalWaveManagerNames;
 
         /// <summary>A küldetés megjelenítési neve.</summary>
         public string Title => title;

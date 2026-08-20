@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
   speakerName: "B\xE1zis Parancsnok"
   dialogLines:
-  - "Kiv\xE1l\xF3an siker\xFClt! Megvan mind az 5 krist\xE1ly!"
-  - " De v\xE1rjunk... radarjaim jeleznek!"
-  - "AZ ELLENS\xC9G R\xC1T\xC1MADT A B\xC1ZISRA! Vigy\xE1zz, j\xF6nnek!"
-  - "Semmis\xEDtsd meg az \xF6sszes dr\xF3nt! Sz\xE1m\xEDtok r\xE1d, pil\xF3ta!"
+  - "Megvan a 5 krist\xE1ly! Fantasztikus!"
+  - "De v\xE1rj... jelez a radarom \u2014 ELLENS\xC9G K\xD6ZELEDIK!"
+  - "V\xE9dd meg a b\xE1zist, pil\xF3ta!"
   missionToGive: {fileID: 11400000, guid: a6ba540a645623642a58bba9ad258cd7, type: 2}
   isMissionCompleteDialog: 1
+  weaponReward: {fileID: 0}

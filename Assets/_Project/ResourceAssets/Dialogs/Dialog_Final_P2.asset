@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0da75addde2f9b44b4842e51f2e06af, type: 3}
   m_Name: Dialog_Final_P2
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.DialogData
-  speakerName: "Bolyg\xF3 T\xE1bornoka"
+  speakerName: "Kir\xE1ly"
   dialogLines:
-  - "Legend\xE1s munka, pil\xF3ta."
-  - "A bolyg\xF3 biztons\xE1gban van. \xCDme, a jelent\xE9sed:"
+  - "Legend\xE1s munka, pil\xF3ta!"
+  - "Te vagy a bolyg\xF3 megment\u0151je."
+  - "\xCDme a jelent\xE9sed:"
   missionToGive: {fileID: 0}
   isMissionCompleteDialog: 0
   weaponReward: {fileID: 0}
