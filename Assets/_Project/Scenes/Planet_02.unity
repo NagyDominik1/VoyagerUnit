@@ -9264,7 +9264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0.6, a: 0.23921569}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.7058824}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -121795,26 +121795,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 45, y: -11, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 21
-      m_TileSpriteIndex: 22
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 46, y: -11, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 25
-      m_TileSpriteIndex: 25
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: -49, y: -10, z: 0}
     second:
       serializedVersion: 2
@@ -122396,16 +122376,6 @@ Tilemap:
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
   - first: {x: 37, y: -8, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 25
-      m_TileSpriteIndex: 25
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: 43, y: -8, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 25
@@ -124755,26 +124725,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -23, y: 11, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 21
-      m_TileSpriteIndex: 22
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -22, y: 11, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 25
-      m_TileSpriteIndex: 25
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: -19, y: 11, z: 0}
     second:
       serializedVersion: 2
@@ -124840,16 +124790,6 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 53
       m_TileSpriteIndex: 53
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -23, y: 12, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 23
-      m_TileSpriteIndex: 23
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -124950,16 +124890,6 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 23
       m_TileSpriteIndex: 23
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
-  - first: {x: -22, y: 13, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 25
-      m_TileSpriteIndex: 25
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -128045,16 +127975,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -23, y: 31, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 23
-      m_TileSpriteIndex: 23
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: -22, y: 31, z: 0}
     second:
       serializedVersion: 2
@@ -130269,15 +130189,15 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 144
+  - m_RefCount: 142
     m_Data: {fileID: 11400000, guid: d8f862daf6750d142859a0e7e4c08d3e, type: 2}
   - m_RefCount: 91
     m_Data: {fileID: 11400000, guid: f726107efa830f74bbe32cac1aeba759, type: 2}
-  - m_RefCount: 157
+  - m_RefCount: 155
     m_Data: {fileID: 11400000, guid: a12c303f1d5acb14589b4e6b6c0021e4, type: 2}
   - m_RefCount: 238
     m_Data: {fileID: 11400000, guid: 9efc20467ca19c74a9e97be3be451239, type: 2}
-  - m_RefCount: 408
+  - m_RefCount: 404
     m_Data: {fileID: 11400000, guid: cc77bb6be6e46e84692420d5a01b346a, type: 2}
   - m_RefCount: 16
     m_Data: {fileID: 11400000, guid: 81b45c5982f1740469b5323b468f98eb, type: 2}
@@ -130398,13 +130318,13 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 91
     m_Data: {fileID: 1119782301, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
-  - m_RefCount: 144
+  - m_RefCount: 142
     m_Data: {fileID: -1252693059, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
-  - m_RefCount: 157
+  - m_RefCount: 155
     m_Data: {fileID: -574048784, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
   - m_RefCount: 238
     m_Data: {fileID: 229758045, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
-  - m_RefCount: 408
+  - m_RefCount: 404
     m_Data: {fileID: -342686651, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
   - m_RefCount: 16
     m_Data: {fileID: -1033434596, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
@@ -130481,7 +130401,7 @@ Tilemap:
   - m_RefCount: 2
     m_Data: {fileID: 6050301780382984391, guid: 1bfc2adadfa04ae4888abecc29421d6e, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 1232
+  - m_RefCount: 1224
     m_Data:
       e00: 1
       e01: 0
@@ -130500,7 +130420,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 1232
+  - m_RefCount: 1224
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
@@ -131052,8 +130972,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4287902886
-  m_fontColor: {r: 0.6509804, g: 0.20392156, b: 0.57950264, a: 1}
+    rgba: 4278190335
+  m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -147398,7 +147318,7 @@ MonoBehaviour:
     - {fileID: 1084415337}
     - {fileID: 211370047}
   powerGenerator: {fileID: 0}
-  firstWaveCount: 4
+  firstWaveCount: 6
   secondWaveCount: 0
   delayBetweenSpawns: 1.5
   delayBetweenWaves: 0
@@ -147707,7 +147627,7 @@ MonoBehaviour:
     - {fileID: 1084415337}
     - {fileID: 211370047}
   powerGenerator: {fileID: 0}
-  firstWaveCount: 8
+  firstWaveCount: 10
   secondWaveCount: 0
   delayBetweenSpawns: 1.5
   delayBetweenWaves: 0
@@ -147763,7 +147683,7 @@ MonoBehaviour:
   overrideEnemyData: {fileID: 0}
   spawnPointWaypointMapping: []
   powerGenerator: {fileID: 0}
-  firstWaveCount: 3
+  firstWaveCount: 4
   secondWaveCount: 0
   delayBetweenSpawns: 0
   delayBetweenWaves: 0
