@@ -117,10 +117,27 @@ namespace VoyagerUnit.Systems
         // a főmenübe való visszatéréshez.
         private bool waitingForFinalInput;
 
+        // Igaz attól a pillanattól, hogy elindítottunk egy dialogot, addig amíg az
+        // véget nem ér. A DialogBox.IsOpen erre NEM elég: az csak a belépő animáció
+        // VÉGÉN vált true-ra, így addig egy újabb F lenyomás átcsúszna a guardon,
+        // és másodszor is feliratkoznánk az OnDialogFinished eseményre.
+        private bool isDialogActive;
+
+        // Diagnosztika: hányszor futott le a HandleDialogFinished. Egy beszélgetés
+        // egy futást jelent; ha egy záráskor többször ugrik, dupla feliratkozás van.
+        private int dialogFinishedCallCount;
+
         // --- Public állapot ---
 
         /// <summary>Az NPC megjelenítési neve.</summary>
         public string NpcName => npcName;
+
+        /// <summary>
+        /// Igaz, miután a játékos LEGALÁBB EGYSZER végigbeszélt egy dialogot ezzel az
+        /// NPC-vel. Csak olvasható kívülről — a <see cref="VoyagerUnit.UI.NPCPointer"/>
+        /// ezt figyeli, hogy mikor tüntesse el az irányjelző nyilat.
+        /// </summary>
+        public bool HasBeenTalkedTo { get; private set; }
 
         // -------------------------------------------------------
 
@@ -218,12 +235,28 @@ namespace VoyagerUnit.Systems
         {
             if (dialogBox == null) return;
 
+            // Már fut egy beszélgetés → ne indítsunk másodikat. Ez fogja el a belépő
+            // animáció alatti ismételt F lenyomásokat is (ott a DialogBox.IsOpen még false).
+            if (isDialogActive)
+            {
+                Debug.Log("[NPC] StartDialog figyelmen kívül hagyva — már fut egy dialog " +
+                          "(a belépő animáció alatti ismételt gombnyomás).", this);
+                return;
+            }
+
             interactionPrompt?.Hide();
 
             DialogData toShow = SelectDialog();
             if (toShow == null) return;
 
+            isDialogActive = true;
+
+            // Biztonsági leiratkozás a feliratkozás előtt: a C# multicast delegate
+            // megengedi ugyanannak a metódusnak a többszöri felvételét, és akkor a
+            // HandleDialogFinished annyiszor futna le, ahányszor feliratkoztunk.
+            dialogBox.OnDialogFinished -= HandleDialogFinished;
             dialogBox.OnDialogFinished += HandleDialogFinished;
+
             dialogBox.ShowDialog(toShow);
         }
 
@@ -243,11 +276,22 @@ namespace VoyagerUnit.Systems
         // A DialogBox.OnDialogFinished eseményre feliratkozott callback
         private void HandleDialogFinished(DialogData dialog)
         {
-            // DEBUG: melyik dialog ért véget és melyik fázisban vagyunk
-            Debug.Log($"[NPC] Dialog finished: {dialog?.name}, currentDialogStage: {currentDialogStage}");
+            // DEBUG: melyik dialog ért véget, melyik fázisban, és hányadszor fut le
+            // UGYANARRA a befejezésre (1-nél nagyobb szám = dupla feliratkozás!)
+            dialogFinishedCallCount++;
+            Debug.Log($"[NPC] Dialog finished: {dialog?.name}, currentDialogStage: {currentDialogStage}, " +
+                      $"handler-futás #{dialogFinishedCallCount} (ha ugyanarra a dialogra >1, " +
+                      "akkor duplán vagyunk feliratkozva)", this);
 
             // Leiratkozás, hogy ne kapjunk dupla hívást más NPC dialogjainál sem
             dialogBox.OnDialogFinished -= HandleDialogFinished;
+
+            // A beszélgetés lezárult → indítható új dialog
+            isDialogActive = false;
+
+            // Az első befejezett beszélgetés után az irányjelző nyílra már nincs szükség.
+            // Csak jelzőbit — a dialog-lánc működését nem befolyásolja.
+            HasBeenTalkedTo = true;
 
             // Dialoghoz kötött fegyver-jutalom: BÁRMELYIK dialog végén adható, nem
             // csak a záró beszélgetésnél. A régi DialogData assetekben ez a mező null,
@@ -421,6 +465,10 @@ namespace VoyagerUnit.Systems
         {
             if (string.IsNullOrEmpty(nextSceneName)) return;
 
+            // FONTOS: itt SZÁNDÉKOSAN nem nullázzuk a GameStatsTracker-t. A statisztika
+            // a teljes futásra vonatkozik (Planet_01 + Planet_02), ezért a bolygó-átmenet
+            // átviszi a kill-számlálót és az órát is. Reset csak két helyen történik:
+            // a főmenü "Start Game" gombján és a játékos halála utáni újraindításkor.
             Debug.Log($"[NPC] Loading next scene: {nextSceneName}");
             UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneName);
         }

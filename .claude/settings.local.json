@@ -12,7 +12,14 @@
       "Bash(awk 'NR>=147890 && NR<=147910' Assets/_Project/Scenes/Planet_02.unity)",
       "Bash(awk NR>=147885 && NR<=147912 *)",
       "Bash(sed -i 's/Debug\\\\.Log\\(\\\\$\\\\$\"/Debug.Log\\($\"/g; s/Debug\\\\.LogWarning\\(\\\\$\\\\$\"/Debug.LogWarning\\($\"/g' Assets/_Project/Scripts/Systems/WaveManager.cs)",
-      "Bash(grep -n '\\\\$\\\\$\"' Assets/_Project/Scripts/Systems/WaveManager.cs)"
+      "Bash(grep -n '\\\\$\\\\$\"' Assets/_Project/Scripts/Systems/WaveManager.cs)",
+      "Bash(grep -c \"VoyagerUnit.Systems.NPC$\" Assets/_Project/Scenes/Planet_01.unity)",
+      "Bash(grep -c \"VoyagerUnit.UI.DialogBox$\" Assets/_Project/Scenes/Planet_01.unity)",
+      "Bash(echo *)",
+      "Bash(awk 'NR>=76860 && NR<=76906 && /m_Name:/' Assets/_Project/Scenes/Planet_01.unity)",
+      "Bash(python *)",
+      "Bash(awk '/^--- !u!4 &706570201$/,/^--- /' Assets/_Project/Scenes/Planet_02.unity)",
+      "Bash(awk '{printf \"%d: %s\\\\n\", NR+115699, substr\\($0, index\\($0,$2\\)\\)}')"
     ]
   }
 }

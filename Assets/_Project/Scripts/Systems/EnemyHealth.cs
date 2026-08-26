@@ -15,6 +15,15 @@ namespace VoyagerUnit.Systems
         [Header("Data")]
         [SerializeField] private EnemyData enemyData;   // a típust leíró asset (innen jön a maxHealth)
 
+        [Header("Death FX (opcionális)")]
+        [Tooltip("Halálkor példányosított robbanás-prefab. Üresen hagyva nincs effekt " +
+                 "(régi viselkedés).")]
+        [SerializeField] private GameObject explosionPrefab = null;
+
+        [Tooltip("A robbanás méret-szorzója. Ugyanaz a prefab használható több " +
+                 "ellenségtípushoz: Fighter ≈ 1, Bomber ≈ 2.")]
+        [SerializeField] private float explosionScale = 1f;
+
         private int currentHealth;                      // aktuális életerő
 
         /// <summary>Akkor sül el, ha az életerő megváltozik. (current, max)</summary>
@@ -93,9 +102,50 @@ namespace VoyagerUnit.Systems
                 // Globális értesítés a statisztika-gyűjtőnek (és bármely más figyelőnek)
                 AnyEnemyDied?.Invoke(this);
 
+                // Robbanás-effekt a halál helyén (explosionPrefab == null → kimarad)
+                SpawnExplosion();
+
                 // Rövid késleltetés, hogy az eventek (tween-ek) elinduljanak
                 Destroy(gameObject, 0.1f);
             }
+        }
+
+        /// <summary>
+        /// Néma eltávolítás: az ellenség megsemmisül anélkül, hogy megölésnek
+        /// számítana. NEM tüzeli az <see cref="OnEnemyDied"/> és az
+        /// <see cref="AnyEnemyDied"/> eseményt, így nem kerül bele a
+        /// <see cref="GameStatsTracker"/> kill-számlálójába, és robbanás-effekt
+        /// sem jön létre.
+        ///
+        /// Akkor kell hívni, ha az ellenség nem a játékos érdeméből tűnik el —
+        /// pl. a <see cref="BaseEntrance"/>-en átjutó bomber, ami "célba ért",
+        /// nem pedig elpusztult.
+        /// </summary>
+        public void DespawnSilently()
+        {
+            // Az életerőt lenullázzuk, hogy a még úton lévő lövedékek ne tudják
+            // "megölni" a megsemmisítés és a tényleges Destroy közötti pillanatban
+            // (a TakeDamage az IsAlive guardon azonnal visszatér)
+            currentHealth = 0;
+
+            Destroy(gameObject);
+        }
+
+        // -------------------------------------------------------
+
+        // Példányosítja a robbanás-effektet az ellenség pozíciójában, és ráállítja
+        // az ellenségtípushoz tartozó méretet. Prefab nélkül nem csinál semmit.
+        private void SpawnExplosion()
+        {
+            if (explosionPrefab == null) return;
+
+            // FONTOS: a robbanás NEM az ellenség gyereke — az ellenség 0.1 mp múlva
+            // megsemmisül, és magával vinné az effektet is
+            GameObject explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+
+            ExplosionEffect fx = explosion.GetComponent<ExplosionEffect>();
+            if (fx != null)
+                fx.SetScale(explosionScale);
         }
     }
 }

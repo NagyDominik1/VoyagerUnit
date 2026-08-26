@@ -218,6 +218,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.EnemyHealth
   enemyData: {fileID: 11400000, guid: 1fbce1caa8376d145bc6ea0851644cbc, type: 2}
+  explosionPrefab: {fileID: 3256783954380266718, guid: db60f79898863b745857bd5f8a686a40, type: 3}
+  explosionScale: 1
 --- !u!114 &7437210391882413445
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -68,7 +68,18 @@ namespace VoyagerUnit.Systems
                 ? other.attachedRigidbody.gameObject
                 : other.gameObject;
 
-            Destroy(toDestroy);
+            // Az átjutott bomber NEM megölés: célba ért, nem a játékos lőtte le.
+            // Ezért néma eltávolítást kérünk, hogy az AnyEnemyDied esemény ne süljön el,
+            // és ne növelje a GameStatsTracker kill-számlálóját.
+            // Szándékosan csak a gyökéren keresünk EnemyHealth-t: a DespawnSilently a
+            // SAJÁT GameObject-jét semmisíti meg, így egy child-on ülő komponens csak a
+            // hitboxot vinné el a teljes bomber helyett.
+            EnemyHealth enemyHealth = toDestroy.GetComponent<EnemyHealth>();
+
+            if (enemyHealth != null)
+                enemyHealth.DespawnSilently();
+            else
+                Destroy(toDestroy);   // fallback: EnemyHealth nélküli entitás (régi viselkedés)
         }
     }
 }

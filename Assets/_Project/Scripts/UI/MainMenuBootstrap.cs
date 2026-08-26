@@ -22,8 +22,22 @@ namespace VoyagerUnit.UI
         [SerializeField] private string titleText = "VOYAGER UNIT";
         [SerializeField] private string subtitleText = "Sci-Fi Exploration";
         [SerializeField] private string startButtonText = "START GAME";
+        [SerializeField] private string controlsButtonText = "CONTROLS";
         [SerializeField] private string exitButtonText = "EXIT";
         [SerializeField] private string versionText = "Diplomamunka 2026 - v0.9";
+
+        [Header("Controls Panel")]
+        [Tooltip("Ha ki van kapcsolva, a menü a régi módon épül fel (nincs CONTROLS gomb és popup).")]
+        [SerializeField] private bool showControlsButton = true;
+
+        [SerializeField] private string controlsTitleText = "IRÁNYÍTÁS";
+        [SerializeField] private string controlsCloseButtonText = "BEZÁRÁS";
+
+        [Tooltip("A billentyű-lista sorai. Üresen hagyva az alapértelmezett lista generálódik.")]
+        [SerializeField] private ControlsPanel.ControlEntry[] controlEntries = new ControlsPanel.ControlEntry[0];
+
+        // A billentyű-oszlop kiemelő színe (sárga), hogy elváljon a művelet nevétől
+        [SerializeField] private Color controlsKeyColor = new Color(255f / 255f, 210f / 255f, 80f / 255f, 1f);
 
         [Header("Scene")]
         [SerializeField] private string gameSceneName = "Planet_01"; // a betöltendő játék-jelenet
@@ -90,11 +104,20 @@ namespace VoyagerUnit.UI
             CreateButton(canvasTransform, startButtonText, new Vector2(0f, -80f),
                 new Vector2(400f, 80f), OnStartClicked);
 
-            // 6) Exit gomb
-            CreateButton(canvasTransform, exitButtonText, new Vector2(0f, -190f),
+            // 6) Controls gomb (opcionális) — a Start alatt, az Exit-et lejjebb tolja
+            Button controlsButton = null;
+            if (showControlsButton)
+            {
+                controlsButton = CreateButton(canvasTransform, controlsButtonText, new Vector2(0f, -190f),
+                    new Vector2(400f, 80f), null);
+            }
+
+            // 7) Exit gomb — a Controls gomb megléte szabja meg a helyét
+            float exitY = showControlsButton ? -300f : -190f;
+            CreateButton(canvasTransform, exitButtonText, new Vector2(0f, exitY),
                 new Vector2(400f, 80f), OnExitClicked);
 
-            // 7) Verzió felirat — alul középen, halvány
+            // 8) Verzió felirat — alul középen, halvány
             TMP_Text version = CreateText(canvasTransform, versionText, new Vector2(0f, 30f),
                 new Vector2(600f, 40f), 20, new Color(180f / 255f, 180f / 255f, 180f / 255f, 150f / 255f));
             // Alsó-középre horgonyozzuk, hogy tényleg a képernyő aljához tapadjon
@@ -105,8 +128,145 @@ namespace VoyagerUnit.UI
             versionRt.anchoredPosition = new Vector2(0f, 30f);
             version.alignment = TextAlignmentOptions.Bottom;
 
-            // 8) Fade-in animáció
+            // 9) Controls popup — utolsó gyerekként jön létre, így a gombok fölött rajzolódik
+            if (showControlsButton)
+                BuildControlsPanel(canvasGO, controlsButton);
+
+            // 10) Fade-in animáció
             menuCanvasGroup.DOFade(1f, fadeInDuration);
+        }
+
+        // ------------------------------------------------------------
+        // Controls popup felépítése
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// Felépíti az irányítás-útmutató popupot (háttér, cím, sor-sablon, bezárás gomb),
+        /// majd bekötteti a <see cref="ControlsPanel"/> komponensbe. A komponens a Canvas-ra
+        /// kerül, nem a panelre — a panel gyökere zárt állapotban inaktív, így ott az
+        /// Update() (ESC figyelés) nem futna.
+        /// </summary>
+        /// <param name="canvasGO">A menü Canvas GameObject-je.</param>
+        /// <param name="openButton">A popupot megnyitó "CONTROLS" gomb.</param>
+        private void BuildControlsPanel(GameObject canvasGO, Button openButton)
+        {
+            Transform canvasTransform = canvasGO.transform;
+
+            // --- Panel gyökér + sötét, félig átlátszó háttér ---
+            GameObject panelGO = new GameObject("ControlsPanel", typeof(RectTransform));
+            panelGO.transform.SetParent(canvasTransform, false);
+
+            Image background = panelGO.AddComponent<Image>();
+            background.color = new Color(10f / 255f, 20f / 255f, 35f / 255f, 240f / 255f);
+
+            RectTransform panelRt = panelGO.GetComponent<RectTransform>();
+            panelRt.anchorMin = new Vector2(0.5f, 0.5f);
+            panelRt.anchorMax = new Vector2(0.5f, 0.5f);
+            panelRt.pivot = new Vector2(0.5f, 0.5f);
+            panelRt.anchoredPosition = Vector2.zero;
+            panelRt.sizeDelta = new Vector2(700f, 600f);
+
+            CanvasGroup panelGroup = panelGO.AddComponent<CanvasGroup>();
+            panelGroup.alpha = 0f;
+
+            // --- Cím ---
+            CreateText(panelGO.transform, controlsTitleText, new Vector2(0f, 240f),
+                new Vector2(600f, 70f), 48, titleColor, true, "Title");
+
+            // --- Sorok konténere (VerticalLayoutGroup) ---
+            GameObject containerGO = new GameObject("EntriesContainer", typeof(RectTransform));
+            containerGO.transform.SetParent(panelGO.transform, false);
+
+            RectTransform containerRt = containerGO.GetComponent<RectTransform>();
+            containerRt.anchorMin = new Vector2(0.5f, 0.5f);
+            containerRt.anchorMax = new Vector2(0.5f, 0.5f);
+            containerRt.pivot = new Vector2(0.5f, 0.5f);
+            containerRt.anchoredPosition = new Vector2(0f, 10f);
+            containerRt.sizeDelta = new Vector2(620f, 420f);
+
+            VerticalLayoutGroup verticalLayout = containerGO.AddComponent<VerticalLayoutGroup>();
+            verticalLayout.childAlignment = TextAnchor.MiddleCenter;
+            verticalLayout.spacing = 15f;
+            verticalLayout.childControlWidth = true;
+            verticalLayout.childControlHeight = true;
+            verticalLayout.childForceExpandWidth = true;
+            verticalLayout.childForceExpandHeight = false;
+
+            // --- Sor-sablon: HorizontalLayoutGroup + 2 szöveg (művelet | billentyű) ---
+            // Inaktív marad, a ControlsPanel ezt klónozza minden bejegyzéshez.
+            GameObject rowTemplate = new GameObject("EntryTemplate", typeof(RectTransform));
+            rowTemplate.transform.SetParent(containerGO.transform, false);
+
+            HorizontalLayoutGroup rowLayout = rowTemplate.AddComponent<HorizontalLayoutGroup>();
+            rowLayout.childAlignment = TextAnchor.MiddleCenter;
+            rowLayout.spacing = 20f;
+            rowLayout.childControlWidth = true;
+            rowLayout.childControlHeight = true;
+            rowLayout.childForceExpandWidth = false;
+            rowLayout.childForceExpandHeight = false;
+
+            LayoutElement rowSize = rowTemplate.AddComponent<LayoutElement>();
+            rowSize.preferredHeight = 40f;
+            rowSize.preferredWidth = 600f;
+
+            // Bal oszlop: a művelet neve
+            TMP_Text actionLabel = CreateText(rowTemplate.transform, "Mozgás", Vector2.zero,
+                new Vector2(340f, 40f), 28, Color.white, false, "ActionLabel");
+            actionLabel.alignment = TextAlignmentOptions.Left;
+            AddLayoutWidth(actionLabel.gameObject, 340f);
+
+            // Jobb oszlop: a billentyű — kiemelt színnel
+            TMP_Text keyLabel = CreateText(rowTemplate.transform, "W A S D", Vector2.zero,
+                new Vector2(240f, 40f), 28, controlsKeyColor, true, "KeyLabel");
+            keyLabel.alignment = TextAlignmentOptions.Right;
+            AddLayoutWidth(keyLabel.gameObject, 240f);
+
+            rowTemplate.SetActive(false);
+
+            // --- Bezárás gomb (a callback-et a ControlsPanel köti be) ---
+            Button closeButton = CreateButton(panelGO.transform, controlsCloseButtonText,
+                new Vector2(0f, -240f), new Vector2(260f, 60f), null, 28);
+
+            // --- A komponens bekötése ---
+            ControlsPanel controlsPanel = canvasGO.AddComponent<ControlsPanel>();
+            controlsPanel.Configure(panelGO, panelGroup, openButton, closeButton,
+                containerGO.transform, actionLabel, keyLabel, GetControlEntries());
+        }
+
+        /// <summary>
+        /// A megjelenítendő billentyű-lista: az Inspectorban megadott sorok, vagy ha
+        /// ott üresen maradt, a játék alapértelmezett irányítása.
+        /// </summary>
+        private ControlsPanel.ControlEntry[] GetControlEntries()
+        {
+            if (controlEntries != null && controlEntries.Length > 0)
+                return controlEntries;
+
+            return new[]
+            {
+                MakeEntry("Mozgás", "W A S D"),
+                MakeEntry("Lövés", "Bal egér / Space"),
+                MakeEntry("Beszélgetés", "F"),
+                MakeEntry("Dialog folytatás", "F"),
+                MakeEntry("Intro átugrás", "F"),
+                MakeEntry("Következő pálya", "M"),
+                MakeEntry("Főmenübe vissza", "M"),
+                MakeEntry("Újraindítás (Game Over)", "R")
+            };
+        }
+
+        private ControlsPanel.ControlEntry MakeEntry(string action, string key)
+        {
+            return new ControlsPanel.ControlEntry { action = action, key = key };
+        }
+
+        // Fix oszlopszélesség a HorizontalLayoutGroup-on belül (különben a két
+        // szöveg a tartalmához igazodna, és nem állna egy vonalban a sorok között)
+        private void AddLayoutWidth(GameObject target, float width)
+        {
+            LayoutElement element = target.AddComponent<LayoutElement>();
+            element.preferredWidth = width;
+            element.preferredHeight = 40f;
         }
 
         // ------------------------------------------------------------
@@ -169,11 +329,12 @@ namespace VoyagerUnit.UI
         /// <param name="fontSize">Betűméret.</param>
         /// <param name="color">Szövegszín.</param>
         /// <param name="bold">Igaz esetén félkövér.</param>
+        /// <param name="objectName">A GameObject neve; ha null, a szöveg lesz a név.</param>
         /// <returns>A létrehozott TMP_Text komponens.</returns>
         private TMP_Text CreateText(Transform parent, string content, Vector2 pos,
-            Vector2 size, int fontSize, Color color, bool bold = false)
+            Vector2 size, int fontSize, Color color, bool bold = false, string objectName = null)
         {
-            GameObject go = new GameObject(content);
+            GameObject go = new GameObject(string.IsNullOrEmpty(objectName) ? content : objectName);
             go.transform.SetParent(parent, false);
 
             TMP_Text txt = go.AddComponent<TextMeshProUGUI>();
@@ -202,10 +363,11 @@ namespace VoyagerUnit.UI
         /// <param name="text">A gomb felirata.</param>
         /// <param name="pos">Pozíció a horgonyhoz képest.</param>
         /// <param name="size">A gomb mérete.</param>
-        /// <param name="callback">Kattintáskor meghívandó művelet.</param>
+        /// <param name="callback">Kattintáskor meghívandó művelet (lehet null, ha máshol kötjük be).</param>
+        /// <param name="fontSize">A felirat betűmérete.</param>
         /// <returns>A létrehozott Button komponens.</returns>
         private Button CreateButton(Transform parent, string text, Vector2 pos,
-            Vector2 size, System.Action callback)
+            Vector2 size, System.Action callback, int fontSize = 36)
         {
             GameObject btnGO = new GameObject($"Button_{text}");
             btnGO.transform.SetParent(parent, false);
@@ -231,7 +393,7 @@ namespace VoyagerUnit.UI
             rt.sizeDelta = size;
 
             // Gyerek felirat — kitölti a gombot, fehér, félkövér
-            CreateText(btnGO.transform, text, Vector2.zero, size, 36, Color.white, true);
+            CreateText(btnGO.transform, text, Vector2.zero, size, fontSize, Color.white, true, "Label");
 
             // OnClick bekötése (null-biztos)
             btn.onClick.AddListener(() => callback?.Invoke());
