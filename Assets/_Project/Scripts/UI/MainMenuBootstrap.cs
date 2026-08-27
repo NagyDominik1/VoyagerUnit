@@ -22,9 +22,31 @@ namespace VoyagerUnit.UI
         [SerializeField] private string titleText = "VOYAGER UNIT";
         [SerializeField] private string subtitleText = "Sci-Fi Exploration";
         [SerializeField] private string startButtonText = "START GAME";
+        [SerializeField] private string scoreboardButtonText = "SCOREBOARD";
         [SerializeField] private string controlsButtonText = "CONTROLS";
         [SerializeField] private string exitButtonText = "EXIT";
         [SerializeField] private string versionText = "Diplomamunka 2026 - v0.9";
+
+        [Header("Name Input Panel")]
+        [Tooltip("Ha ki van kapcsolva, a START GAME a régi módon azonnal betölti a pályát.")]
+        [SerializeField] private bool showNameInput = true;
+
+        [SerializeField] private string nameInputTitleText = "Add meg a neved:";
+        [SerializeField] private string nameInputPlaceholderText = "Játékos neve...";
+        [SerializeField] private string nameInputStartButtonText = "INDÍTÁS";
+        [SerializeField] private string nameInputCancelButtonText = "MÉGSE";
+
+        [Tooltip("A név maximális hossza karakterben.")]
+        [SerializeField] private int nameInputCharacterLimit = 16;
+
+        [Header("Scoreboard Panel")]
+        [Tooltip("Ha ki van kapcsolva, a menü a régi módon épül fel (nincs SCOREBOARD gomb és popup).")]
+        [SerializeField] private bool showScoreboardButton = true;
+
+        [SerializeField] private string scoreboardTitleText = "REKORDOK";
+        [SerializeField] private string scoreboardCloseButtonText = "BEZÁRÁS";
+        [SerializeField] private string scoreboardResetButtonText = "REKORDOK TÖRLÉSE";
+        [SerializeField] private string scoreboardEmptyText = "Még nincs rekord!";
 
         [Header("Controls Panel")]
         [Tooltip("Ha ki van kapcsolva, a menü a régi módon épül fel (nincs CONTROLS gomb és popup).")]
@@ -53,6 +75,14 @@ namespace VoyagerUnit.UI
         // A menü Canvas-ának CanvasGroup-ja — a fade in/out ezen keresztül megy.
         // Külön mezőben tároljuk, mert a Canvas nem ezen a GameObject-en van.
         private CanvasGroup menuCanvasGroup;
+
+        // A név bevitel popup — a START GAME ezt nyitja meg. Null, ha a
+        // showNameInput ki van kapcsolva (ilyenkor marad a régi, közvetlen indítás).
+        private NameInputPanel nameInputPanel;
+
+        // A gombok függőleges osztásköze, illetve az első gomb magassága
+        private const float BUTTON_START_Y = -80f;
+        private const float BUTTON_STEP_Y = 110f;
 
         private void Awake()
         {
@@ -100,21 +130,35 @@ namespace VoyagerUnit.UI
             CreateText(canvasTransform, subtitleText, new Vector2(0f, 60f),
                 new Vector2(800f, 60f), 40, new Color(200f / 255f, 200f / 255f, 200f / 255f, 200f / 255f));
 
-            // 5) Start gomb
-            CreateButton(canvasTransform, startButtonText, new Vector2(0f, -80f),
-                new Vector2(400f, 80f), OnStartClicked);
+            // 5-7) Gombok fentről lefelé: START → SCOREBOARD → CONTROLS → EXIT.
+            // A nextButtonY futó érték miatt a kikapcsolt gombok helye nem marad üresen.
+            float nextButtonY = BUTTON_START_Y;
 
-            // 6) Controls gomb (opcionális) — a Start alatt, az Exit-et lejjebb tolja
+            // 5) Start gomb
+            CreateButton(canvasTransform, startButtonText, new Vector2(0f, nextButtonY),
+                new Vector2(400f, 80f), OnStartClicked);
+            nextButtonY -= BUTTON_STEP_Y;
+
+            // 6) Scoreboard gomb (opcionális) — a callback-et a ScoreboardPanel köti be
+            Button scoreboardButton = null;
+            if (showScoreboardButton)
+            {
+                scoreboardButton = CreateButton(canvasTransform, scoreboardButtonText,
+                    new Vector2(0f, nextButtonY), new Vector2(400f, 80f), null);
+                nextButtonY -= BUTTON_STEP_Y;
+            }
+
+            // 7) Controls gomb (opcionális) — a callback-et a ControlsPanel köti be
             Button controlsButton = null;
             if (showControlsButton)
             {
-                controlsButton = CreateButton(canvasTransform, controlsButtonText, new Vector2(0f, -190f),
-                    new Vector2(400f, 80f), null);
+                controlsButton = CreateButton(canvasTransform, controlsButtonText,
+                    new Vector2(0f, nextButtonY), new Vector2(400f, 80f), null);
+                nextButtonY -= BUTTON_STEP_Y;
             }
 
-            // 7) Exit gomb — a Controls gomb megléte szabja meg a helyét
-            float exitY = showControlsButton ? -300f : -190f;
-            CreateButton(canvasTransform, exitButtonText, new Vector2(0f, exitY),
+            // 8) Exit gomb — a fenti gombok után következő helyre
+            CreateButton(canvasTransform, exitButtonText, new Vector2(0f, nextButtonY),
                 new Vector2(400f, 80f), OnExitClicked);
 
             // 8) Verzió felirat — alul középen, halvány
@@ -128,11 +172,17 @@ namespace VoyagerUnit.UI
             versionRt.anchoredPosition = new Vector2(0f, 30f);
             version.alignment = TextAlignmentOptions.Bottom;
 
-            // 9) Controls popup — utolsó gyerekként jön létre, így a gombok fölött rajzolódik
+            // 10) Popupok — utolsó gyerekekként jönnek létre, így a gombok fölött rajzolódnak
             if (showControlsButton)
                 BuildControlsPanel(canvasGO, controlsButton);
 
-            // 10) Fade-in animáció
+            if (showScoreboardButton)
+                BuildScoreboardPanel(canvasGO, scoreboardButton);
+
+            if (showNameInput)
+                BuildNameInputPanel(canvasGO);
+
+            // 11) Fade-in animáció
             menuCanvasGroup.DOFade(1f, fadeInDuration);
         }
 
@@ -270,11 +320,330 @@ namespace VoyagerUnit.UI
         }
 
         // ------------------------------------------------------------
+        // Név bevitel popup felépítése
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// Felépíti a név bevitel popupot (háttér, cím, beviteli mező, INDÍTÁS/MÉGSE gomb),
+        /// majd bekötteti a <see cref="NameInputPanel"/> komponensbe. A komponens — a
+        /// ControlsPanel-hez hasonlóan — a Canvas-ra kerül, nem a panelre.
+        /// </summary>
+        /// <param name="canvasGO">A menü Canvas GameObject-je.</param>
+        private void BuildNameInputPanel(GameObject canvasGO)
+        {
+            GameObject panelGO = CreatePanelRoot(canvasGO.transform, "NameInputPanel",
+                new Vector2(600f, 350f), out CanvasGroup panelGroup);
+
+            // --- Cím ---
+            CreateText(panelGO.transform, nameInputTitleText, new Vector2(0f, 110f),
+                new Vector2(520f, 60f), 40, titleColor, true, "Title");
+
+            // --- Beviteli mező ---
+            TMP_InputField inputField = CreateInputField(panelGO.transform, nameInputPlaceholderText,
+                new Vector2(0f, 20f), new Vector2(480f, 70f), 32);
+
+            // --- Gombok: INDÍTÁS | MÉGSE (a callback-eket a NameInputPanel köti be) ---
+            Button startButton = CreateButton(panelGO.transform, nameInputStartButtonText,
+                new Vector2(-125f, -110f), new Vector2(220f, 60f), null, 28);
+
+            Button cancelButton = CreateButton(panelGO.transform, nameInputCancelButtonText,
+                new Vector2(125f, -110f), new Vector2(220f, 60f), null, 28);
+
+            // --- A komponens bekötése ---
+            nameInputPanel = canvasGO.AddComponent<NameInputPanel>();
+            nameInputPanel.Configure(panelGO, panelGroup, inputField, startButton, cancelButton, gameSceneName);
+        }
+
+        // ------------------------------------------------------------
+        // Ranglista popup felépítése
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// Felépíti a ranglista popupot (háttér, cím, fejléc sor, görgethető lista,
+        /// sor-sablon, törlés/bezárás gomb), majd bekötteti a
+        /// <see cref="ScoreboardPanel"/> komponensbe.
+        /// </summary>
+        /// <param name="canvasGO">A menü Canvas GameObject-je.</param>
+        /// <param name="openButton">A popupot megnyitó "SCOREBOARD" gomb.</param>
+        private void BuildScoreboardPanel(GameObject canvasGO, Button openButton)
+        {
+            GameObject panelGO = CreatePanelRoot(canvasGO.transform, "ScoreboardPanel",
+                new Vector2(900f, 700f), out CanvasGroup panelGroup);
+
+            // --- Cím ---
+            CreateText(panelGO.transform, scoreboardTitleText, new Vector2(0f, 290f),
+                new Vector2(800f, 70f), 48, titleColor, true, "Title");
+
+            // --- Fejléc sor (Rank | Név | Idő | Killek | Dátum) ---
+            GameObject headerRow = CreateScoreRow(panelGO.transform, "HeaderRow",
+                new[] { "#", "NÉV", "IDŐ", "KILLEK", "DÁTUM" }, 26, controlsKeyColor, true);
+
+            RectTransform headerRt = headerRow.GetComponent<RectTransform>();
+            headerRt.anchorMin = new Vector2(0.5f, 0.5f);
+            headerRt.anchorMax = new Vector2(0.5f, 0.5f);
+            headerRt.pivot = new Vector2(0.5f, 0.5f);
+            headerRt.anchoredPosition = new Vector2(0f, 220f);
+            headerRt.sizeDelta = new Vector2(800f, 40f);
+
+            // --- Görgethető lista (ScrollRect + viewport + content) ---
+            Transform entriesContainer = CreateScrollList(panelGO.transform,
+                new Vector2(0f, -10f), new Vector2(820f, 420f));
+
+            // --- Sor-sablon: a fejléccel azonos felépítés, alapból inaktív ---
+            GameObject rowTemplate = CreateScoreRow(entriesContainer, "EntryRowTemplate",
+                new[] { "#1", "Player", "00:00", "0", "2026-01-01 00:00" }, 24, Color.white, false);
+            rowTemplate.SetActive(false);
+
+            // --- "Még nincs rekord!" felirat a lista helyén ---
+            TMP_Text emptyText = CreateText(panelGO.transform, scoreboardEmptyText,
+                new Vector2(0f, 0f), new Vector2(700f, 60f), 32,
+                new Color(200f / 255f, 200f / 255f, 200f / 255f, 200f / 255f), false, "EmptyStateText");
+
+            // --- Gombok: REKORDOK TÖRLÉSE | BEZÁRÁS (a callback-eket a panel köti be) ---
+            Button resetButton = CreateButton(panelGO.transform, scoreboardResetButtonText,
+                new Vector2(-220f, -290f), new Vector2(380f, 60f), null, 24);
+
+            Button closeButton = CreateButton(panelGO.transform, scoreboardCloseButtonText,
+                new Vector2(220f, -290f), new Vector2(260f, 60f), null, 28);
+
+            // --- A komponens bekötése ---
+            ScoreboardPanel scoreboardPanel = canvasGO.AddComponent<ScoreboardPanel>();
+            scoreboardPanel.Configure(panelGO, panelGroup, openButton, closeButton, resetButton,
+                entriesContainer, rowTemplate, emptyText);
+        }
+
+        // ------------------------------------------------------------
+        // Popup-építő segédmetódusok
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// Létrehoz egy popup gyökeret: sötét, félig átlátszó háttér + CanvasGroup.
+        /// AZONNAL inaktívra állítja — így a benne létrehozott komponensek (pl. a
+        /// TMP_InputField) OnEnable-je csak a teljes bekötés után, nyitáskor fut le.
+        /// </summary>
+        private GameObject CreatePanelRoot(Transform parent, string objectName, Vector2 size,
+            out CanvasGroup panelGroup)
+        {
+            GameObject panelGO = new GameObject(objectName, typeof(RectTransform));
+            panelGO.transform.SetParent(parent, false);
+
+            Image background = panelGO.AddComponent<Image>();
+            background.color = new Color(10f / 255f, 20f / 255f, 35f / 255f, 240f / 255f);
+
+            RectTransform panelRt = panelGO.GetComponent<RectTransform>();
+            panelRt.anchorMin = new Vector2(0.5f, 0.5f);
+            panelRt.anchorMax = new Vector2(0.5f, 0.5f);
+            panelRt.pivot = new Vector2(0.5f, 0.5f);
+            panelRt.anchoredPosition = Vector2.zero;
+            panelRt.sizeDelta = size;
+
+            panelGroup = panelGO.AddComponent<CanvasGroup>();
+            panelGroup.alpha = 0f;
+
+            panelGO.SetActive(false);
+
+            return panelGO;
+        }
+
+        /// <summary>
+        /// Létrehoz egy TMP_InputField-et a szükséges gyerekekkel (TextArea + maszk,
+        /// placeholder, tényleges szöveg). Egyben be is köti a hivatkozásokat, mert a
+        /// TMP_InputField ezek nélkül nem működik.
+        /// </summary>
+        private TMP_InputField CreateInputField(Transform parent, string placeholder,
+            Vector2 pos, Vector2 size, int fontSize)
+        {
+            GameObject fieldGO = new GameObject("NameInputField", typeof(RectTransform));
+            fieldGO.transform.SetParent(parent, false);
+
+            Image fieldBackground = fieldGO.AddComponent<Image>();
+            fieldBackground.color = new Color(25f / 255f, 40f / 255f, 65f / 255f, 1f);
+
+            RectTransform fieldRt = fieldGO.GetComponent<RectTransform>();
+            fieldRt.anchorMin = new Vector2(0.5f, 0.5f);
+            fieldRt.anchorMax = new Vector2(0.5f, 0.5f);
+            fieldRt.pivot = new Vector2(0.5f, 0.5f);
+            fieldRt.anchoredPosition = pos;
+            fieldRt.sizeDelta = size;
+
+            // A szöveg ezen a területen belül jelenik meg; a RectMask2D vágja a széleknél
+            GameObject textAreaGO = new GameObject("TextArea", typeof(RectTransform));
+            textAreaGO.transform.SetParent(fieldGO.transform, false);
+            textAreaGO.AddComponent<RectMask2D>();
+
+            RectTransform textAreaRt = textAreaGO.GetComponent<RectTransform>();
+            StretchToParent(textAreaRt, 15f, 8f);
+
+            TMP_Text placeholderText = CreateStretchedText(textAreaGO.transform, placeholder, fontSize,
+                new Color(160f / 255f, 170f / 255f, 190f / 255f, 160f / 255f), "Placeholder");
+            placeholderText.fontStyle = FontStyles.Italic;
+
+            TMP_Text inputText = CreateStretchedText(textAreaGO.transform, string.Empty, fontSize,
+                Color.white, "Text");
+
+            // A komponenst a gyerekek után adjuk hozzá, hogy rögtön be tudjuk kötni őket
+            TMP_InputField field = fieldGO.AddComponent<TMP_InputField>();
+            field.targetGraphic = fieldBackground;
+            field.textViewport = textAreaRt;
+            field.textComponent = inputText;
+            field.placeholder = placeholderText;
+            field.lineType = TMP_InputField.LineType.SingleLine;
+            field.characterLimit = Mathf.Max(1, nameInputCharacterLimit);
+            field.onFocusSelectAll = true;
+            field.text = string.Empty;
+
+            return field;
+        }
+
+        /// <summary>
+        /// Görgethető lista felépítése (ScrollRect + viewport + tartalom).
+        /// A visszaadott Transform a VerticalLayoutGroup-os tartalom-konténer.
+        /// </summary>
+        private Transform CreateScrollList(Transform parent, Vector2 pos, Vector2 size)
+        {
+            GameObject scrollGO = new GameObject("ScrollView", typeof(RectTransform));
+            scrollGO.transform.SetParent(parent, false);
+
+            RectTransform scrollRt = scrollGO.GetComponent<RectTransform>();
+            scrollRt.anchorMin = new Vector2(0.5f, 0.5f);
+            scrollRt.anchorMax = new Vector2(0.5f, 0.5f);
+            scrollRt.pivot = new Vector2(0.5f, 0.5f);
+            scrollRt.anchoredPosition = pos;
+            scrollRt.sizeDelta = size;
+
+            ScrollRect scrollRect = scrollGO.AddComponent<ScrollRect>();
+            scrollRect.horizontal = false;
+            scrollRect.movementType = ScrollRect.MovementType.Clamped;
+            scrollRect.scrollSensitivity = 30f;
+
+            // Viewport — ez vágja le a kilógó sorokat
+            GameObject viewportGO = new GameObject("Viewport", typeof(RectTransform));
+            viewportGO.transform.SetParent(scrollGO.transform, false);
+            viewportGO.AddComponent<RectMask2D>();
+
+            RectTransform viewportRt = viewportGO.GetComponent<RectTransform>();
+            StretchToParent(viewportRt, 0f, 0f);
+
+            // Tartalom — felülről lefelé nő, a magasságát a ContentSizeFitter számolja
+            GameObject contentGO = new GameObject("Content", typeof(RectTransform));
+            contentGO.transform.SetParent(viewportGO.transform, false);
+
+            RectTransform contentRt = contentGO.GetComponent<RectTransform>();
+            contentRt.anchorMin = new Vector2(0f, 1f);
+            contentRt.anchorMax = new Vector2(1f, 1f);
+            contentRt.pivot = new Vector2(0.5f, 1f);
+            contentRt.anchoredPosition = Vector2.zero;
+            contentRt.sizeDelta = new Vector2(0f, 0f);
+
+            VerticalLayoutGroup contentLayout = contentGO.AddComponent<VerticalLayoutGroup>();
+            contentLayout.childAlignment = TextAnchor.UpperCenter;
+            contentLayout.spacing = 8f;
+            contentLayout.childControlWidth = true;
+            contentLayout.childControlHeight = true;
+            contentLayout.childForceExpandWidth = true;
+            contentLayout.childForceExpandHeight = false;
+
+            ContentSizeFitter fitter = contentGO.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            scrollRect.viewport = viewportRt;
+            scrollRect.content = contentRt;
+
+            return contentGO.transform;
+        }
+
+        /// <summary>
+        /// Egy ranglista-sor felépítése 5 oszloppal. A gyerek-szövegek nevei
+        /// (RankLabel, NameLabel, ...) a <see cref="ScoreboardPanel"/> keresési nevei.
+        /// </summary>
+        private GameObject CreateScoreRow(Transform parent, string objectName, string[] values,
+            int fontSize, Color color, bool bold)
+        {
+            GameObject rowGO = new GameObject(objectName, typeof(RectTransform));
+            rowGO.transform.SetParent(parent, false);
+
+            HorizontalLayoutGroup rowLayout = rowGO.AddComponent<HorizontalLayoutGroup>();
+            rowLayout.childAlignment = TextAnchor.MiddleLeft;
+            rowLayout.spacing = 10f;
+            rowLayout.childControlWidth = true;
+            rowLayout.childControlHeight = true;
+            rowLayout.childForceExpandWidth = false;
+            rowLayout.childForceExpandHeight = false;
+
+            LayoutElement rowSize = rowGO.AddComponent<LayoutElement>();
+            rowSize.preferredHeight = 38f;
+            rowSize.preferredWidth = 800f;
+
+            // Oszlopnevek és szélességek — a fejléc és a sorok így egy vonalba esnek
+            string[] columnNames = { "RankLabel", "NameLabel", "TimeLabel", "KillsLabel", "DateLabel" };
+            float[] columnWidths = { 70f, 240f, 120f, 110f, 220f };
+
+            for (int i = 0; i < columnNames.Length; i++)
+            {
+                string content = values != null && i < values.Length ? values[i] : string.Empty;
+
+                TMP_Text label = CreateText(rowGO.transform, content, Vector2.zero,
+                    new Vector2(columnWidths[i], 38f), fontSize, color, bold, columnNames[i]);
+
+                // A rang és a killek szám jobbra igazítva olvasható a legjobban
+                label.alignment = i == 0 || i == 3
+                    ? TextAlignmentOptions.Center
+                    : TextAlignmentOptions.Left;
+
+                LayoutElement columnSize = label.gameObject.AddComponent<LayoutElement>();
+                columnSize.preferredWidth = columnWidths[i];
+                columnSize.preferredHeight = 38f;
+            }
+
+            return rowGO;
+        }
+
+        // Kifeszíti a RectTransform-ot a szülőre a megadott vízszintes/függőleges margóval
+        private void StretchToParent(RectTransform rt, float horizontalPadding, float verticalPadding)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.offsetMin = new Vector2(horizontalPadding, verticalPadding);
+            rt.offsetMax = new Vector2(-horizontalPadding, -verticalPadding);
+        }
+
+        // A szülőre kifeszített, balra igazított szöveg (a beviteli mező belsejéhez)
+        private TMP_Text CreateStretchedText(Transform parent, string content, int fontSize,
+            Color color, string objectName)
+        {
+            TMP_Text text = CreateText(parent, content, Vector2.zero, Vector2.zero,
+                fontSize, color, false, objectName);
+
+            text.alignment = TextAlignmentOptions.Left;
+            StretchToParent(text.rectTransform, 0f, 0f);
+
+            return text;
+        }
+
+        // ------------------------------------------------------------
         // Gomb callback-ek
         // ------------------------------------------------------------
 
-        /// <summary>Start gomb: kattanás hang, fade-out, majd a játék-jelenet betöltése.</summary>
+        /// <summary>
+        /// Start gomb: megnyitja a név bevitel panelt. A tényleges indítást (állapot-nullázás,
+        /// jelenetbetöltés) onnan az "INDÍTÁS" gomb végzi.
+        /// Ha nincs név-panel (kikapcsolt <see cref="showNameInput"/> vagy Inspector-os
+        /// bekötés nélküli menü), a régi viselkedés marad: azonnali jelenetbetöltés.
+        /// </summary>
         public void OnStartClicked()
+        {
+            if (nameInputPanel != null)
+            {
+                nameInputPanel.Show();
+                return;
+            }
+
+            StartGameDirectly();
+        }
+
+        /// <summary>Régi (név bevitel nélküli) indítás: kattanás hang, fade-out, jelenetbetöltés.</summary>
+        private void StartGameDirectly()
         {
             // Új játék indításakor a perzisztens pajzs-állapotot nullázzuk,
             // hogy az előző futásból ne maradjon aktív pajzs.

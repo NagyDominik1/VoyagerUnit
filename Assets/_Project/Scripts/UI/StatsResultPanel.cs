@@ -41,6 +41,11 @@ namespace VoyagerUnit.UI
         [Tooltip("A sorok egymás utáni megjelenésének késleltetése (mp).")]
         [SerializeField] private float lineStagger = 0.25f;
 
+        // --- Belső állapot ---
+
+        // Igaz, ha ezt a futást már felvettük a ranglistára (duplikátum védelem)
+        private bool scoreSaved;
+
         // -------------------------------------------------------
 
         private void Awake()
@@ -80,6 +85,11 @@ namespace VoyagerUnit.UI
 
                 if (timeText != null)
                     timeText.text = $"Idő: {gameStats.GetFormattedTime()}";
+
+                // A futás felkerül a ranglistára. Ide csak akkor jutunk el, ha a játékos
+                // TÉNYLEG végigvitte a történetet (a záró dialog után az NPC hívja a Show-t),
+                // így elrontott run (halál, bázis megsemmisülés) nem kerül mentésre.
+                SaveToScoreboard();
             }
             else
             {
@@ -118,6 +128,33 @@ namespace VoyagerUnit.UI
 
             if (panelRoot != null)
                 panelRoot.SetActive(false);
+        }
+
+        // -------------------------------------------------------
+
+        /// <summary>
+        /// A befejezett futás rögzítése a ranglistán a MainMenu-ben megadott névvel.
+        /// Futásonként csak egyszer ment (<see cref="scoreSaved"/>), így ha a
+        /// <see cref="Show"/> valamiért többször futna le, nem lesz duplikált rekord.
+        /// </summary>
+        private void SaveToScoreboard()
+        {
+            if (scoreSaved || gameStats == null) return;
+
+            scoreSaved = true;
+
+            ScoreboardEntry entry = new ScoreboardEntry
+            {
+                playerName = ScoreboardManager.GetPlayerName(),
+                timeSeconds = gameStats.ElapsedSeconds,
+                killedEnemies = gameStats.KilledEnemies,
+                dateIso = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm")
+            };
+
+            ScoreboardManager.AddEntry(entry);
+
+            Debug.Log($"[Scoreboard] Új rekord mentve: {entry.playerName} " +
+                      $"- {entry.GetFormattedTime()} - {entry.killedEnemies} kill");
         }
 
         // -------------------------------------------------------

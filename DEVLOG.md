@@ -176,3 +176,52 @@ kozos generator-HP, fegyver-jutalom es statisztika-zaras.**
   (a regi osszevont `Mission_Wave_P2` helyett)
 
 Minden bovites backward compatible — a Planet_01 egyetlen sora sem valtozott.
+
+## 2026-08-27 — Sprint 6 Day 4 — **Scoreboard rendszer + nev bevitel**
+
+**MILESTONE: A vegigjatszott futasok bekerulnek egy perzisztens top 10 ranglistara,
+a jatekos sajat nevvel indul.**
+
+### Bugfix: MissionHUD nem jott vissza Planet_02-n
+
+A Planet_02 `MissionManager.currentMission` mezoje most mar uresen indul (nincs
+"gyujts 5 kristalyt" a masodik bolygon), a HUD-ot a Kiraly dialogja hozza be.
+
+Az ok nem a `MissionManager` volt: az `AssignMission` mindig eltuzeli az
+`OnMissionAssigned` esemenyt. A jelenetben viszont a `MissionHUD.panelRoot` MAGA a
+MissionHUD GameObject-je, igy az ures kuldetes-listaval indulo `Start()` a
+`SetActive(false)`-szal sajat magat kapcsolta ki -> lefutott az `OnDisable()` ->
+leiratkozott az esemenyrol -> a Kiraly altal adott kuldetes mar sosem ert el hozza.
+
+- A feliratkozas `OnEnable`/`OnDisable` helyett `Awake`/`OnDestroy` parban tortenik
+- Uj `SetPanelVisible()`: ha a `panelRoot` a sajat objektum (vagy annak ose),
+  `SetActive` helyett `CanvasGroup`-pal rejt, igy a komponens fut tovabb
+- Planet_01 valtozatlan — ott a `currentMission` be van kotve, a panel sosem rejtozik el
+
+### Scoreboard rendszer
+
+- `ScoreboardEntry` / `ScoreboardData` — JsonUtility-vel sorositheto rekord
+  (nev, ido, killek, datum)
+- `ScoreboardManager` (statikus) — JSON mentes/betoltes a `persistentDataPath`-ba
+  (`voyager_scoreboard.json`), ido szerint rendezett top 10, reset, es a jatekosnev
+  tarolasa PlayerPrefs-ben. Hianyzo/serult fajl eseten ures listaval ter vissza.
+- `StatsResultPanel.Show()` — a futas automatikusan felkerul a ranglistara. Ide csak a
+  Planet_02 zaro dialogja utan jutunk el, igy elrontott run (halal, bazis megsemmisules)
+  NEM mentodik. `scoreSaved` flag vedi a duplikatumtol.
+
+### MainMenu: nev bevitel + ranglista
+
+- `NameInputPanel` — a START GAME mostantol ezt nyitja meg; az INDITAS menti a nevet,
+  nullazza a perzisztens allapotot (`PlayerShield`, `GameStatsTracker`), es betolti a
+  Planet_01-et. Enter is indit.
+- `ScoreboardPanel` — top 10 lista (# | Nev | Ido | Killek | Datum), gorgetheto
+  ScrollRect-tel, "Meg nincs rekord!" allapottal. A torles gomb ket kattintassal
+  erosit meg (a felirat atvalt), igy nem kell kulon dialog objektum.
+- Mindket panel procedurálisan epul a `MainMenuBootstrap`-bol (`BuildNameInputPanel()`,
+  `BuildScoreboardPanel()`), a `ControlsPanel` mintajara: a komponens a Canvas-ra kerul,
+  nem a panelre, mert a panel csukott allapotban inaktiv.
+- Gombsorrend: START -> SCOREBOARD -> CONTROLS -> EXIT, futo Y-pozicioval (a kikapcsolt
+  gombok helye nem marad uresen)
+
+Backward compatible: ha a `showNameInput` ki van kapcsolva, a START GAME a regi modon
+azonnal betolti a palyat. A Planet_01 es a Planet_02 logikaja nem valtozott.
