@@ -34,9 +34,18 @@ namespace VoyagerUnit.UI
         // Az aktuálisan megjelenített küldetés (a wave-szöveg típus-ellenőrzéséhez)
         private MissionData currentMission;
 
+        // Elrejtéshez használt CanvasGroup — csak akkor jön létre, ha a panelRoot
+        // maga a HUD GameObject-je (vagy annak őse). Lásd SetPanelVisible().
+        private CanvasGroup selfHideGroup;
+
         // -------------------------------------------------------
 
-        private void OnEnable()
+        // FONTOS: a feliratkozás Awake/OnDestroy párban történik, NEM OnEnable/OnDisable-ben.
+        // A panelRoot ugyanis a legtöbb jelenetben maga a HUD GameObject-je: ha üres
+        // küldetéslistával indulunk és elrejtjük, az OnDisable leiratkoztatna, így a
+        // Királytól kapott új küldetés OnMissionAssigned eseménye már sosem érne ide,
+        // és a HUD örökre rejtve maradna.
+        private void Awake()
         {
             if (missionManager != null)
             {
@@ -52,7 +61,7 @@ namespace VoyagerUnit.UI
             }
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
             if (missionManager != null)
             {
@@ -73,10 +82,55 @@ namespace VoyagerUnit.UI
             // Nincs aktív küldetés → elrejti a panelt
             if (missionManager == null || !missionManager.IsMissionActive)
             {
-                if (panelRoot != null) panelRoot.SetActive(false);
+                SetPanelVisible(false);
             }
 
             if (completedBanner != null) completedBanner.SetActive(false);
+        }
+
+        // -------------------------------------------------------
+
+        /// <summary>
+        /// A küldetéspanel megjelenítése / elrejtése.
+        /// Ha a panelRoot maga a HUD GameObject-je (vagy annak őse), a SetActive(false)
+        /// ezt a komponenst is kikapcsolná — ilyenkor CanvasGroup-pal rejtünk, hogy a
+        /// MissionManager eseményeit továbbra is megkapjuk és vissza tudjunk jönni.
+        /// Külön panel objektum esetén marad az eredeti SetActive viselkedés.
+        /// </summary>
+        private void SetPanelVisible(bool visible)
+        {
+            if (panelRoot == null) return;
+
+            if (IsSelfOrAncestor(panelRoot.transform))
+            {
+                if (selfHideGroup == null)
+                {
+                    selfHideGroup = panelRoot.GetComponent<CanvasGroup>();
+                    if (selfHideGroup == null)
+                        selfHideGroup = panelRoot.AddComponent<CanvasGroup>();
+                }
+
+                selfHideGroup.alpha         = visible ? 1f : 0f;
+                selfHideGroup.interactable  = visible;
+                selfHideGroup.blocksRaycasts = visible;
+                return;
+            }
+
+            // A CanvasGroup-os útról visszatérve is legyen látható a panel
+            if (selfHideGroup != null) selfHideGroup.alpha = visible ? 1f : 0f;
+
+            panelRoot.SetActive(visible);
+        }
+
+        // True, ha a megadott transform maga a HUD objektuma vagy annak egyik őse
+        private bool IsSelfOrAncestor(Transform candidate)
+        {
+            for (Transform cur = transform; cur != null; cur = cur.parent)
+            {
+                if (cur == candidate) return true;
+            }
+
+            return false;
         }
 
         // -------------------------------------------------------
@@ -95,7 +149,7 @@ namespace VoyagerUnit.UI
 
             currentMission = mission;
 
-            if (panelRoot != null) panelRoot.SetActive(true);
+            SetPanelVisible(true);
             if (completedBanner != null) completedBanner.SetActive(false);
 
             if (titleText != null)

@@ -115062,7 +115062,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.MissionManager
   inventory: {fileID: 95563065}
   waveManager: {fileID: 232087754}
-  currentMission: {fileID: 11400000, guid: 7970d44389725734d996ec7531af4ae1, type: 2}
+  currentMission: {fileID: 0}
 --- !u!4 &519849767
 Transform:
   m_ObjectHideFlags: 0
