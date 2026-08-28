@@ -29,6 +29,13 @@ namespace VoyagerUnit.UI
         // Az egész panel root-ja — null esetén nem hide-oljuk
         [SerializeField] private GameObject panelRoot;
 
+        // A hullám-küldetéseknél az élő ellenségek száma félrevezető tud lenni (a
+        // bázison átjutó ellenségek is kikerülnek a számlálóból), ezért alapból nem
+        // írjuk ki — a küldetés címe és leírása marad a HUD-on.
+        [Tooltip("Ha be van pipálva, a SurviveWave küldetéseknél megjelenik az élő " +
+                 "ellenségek száma is (régi viselkedés). Alapból ki van kapcsolva.")]
+        [SerializeField] private bool showProgressForSurviveWave = false;
+
         // --- Belső állapot ---
 
         // Az aktuálisan megjelenített küldetés (a wave-szöveg típus-ellenőrzéséhez)
@@ -169,6 +176,16 @@ namespace VoyagerUnit.UI
         {
             if (mission == null || descriptionText == null) return;
 
+            // Hullám-küldetésnél a szám-progresszió kikapcsolható — ilyenkor csak a
+            // küldetés leírása marad. A gyűjtős küldetések (CollectResource) útvonala
+            // változatlan, ott továbbra is kiírjuk az (x/y) állást.
+            if (mission.GoalType == MissionData.MissionGoalType.SurviveWave &&
+                !showProgressForSurviveWave)
+            {
+                descriptionText.text = mission.Description;
+                return;
+            }
+
             descriptionText.text = $"{mission.Description}\n({current}/{required})";
         }
 
@@ -210,6 +227,10 @@ namespace VoyagerUnit.UI
         // Beírja a wave-státuszt a leírás-szövegbe
         private void UpdateWaveText()
         {
+            // Kikapcsolt számláló: a HandleMissionAssigned által kiírt küldetés-leírást
+            // hagyjuk a helyén, nem írjuk felül élő-ellenség számmal
+            if (!showProgressForSurviveWave) return;
+
             if (waveManager == null || descriptionText == null) return;
 
             descriptionText.text = $"Semmisítsd meg mind az ellenséget!\nÉlő: {waveManager.AliveEnemyCount}";

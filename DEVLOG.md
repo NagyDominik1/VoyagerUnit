@@ -225,3 +225,23 @@ leiratkozott az esemenyrol -> a Kiraly altal adott kuldetes mar sosem ert el hoz
 
 Backward compatible: ha a `showNameInput` ki van kapcsolva, a START GAME a regi modon
 azonnal betolti a palyat. A Planet_01 es a Planet_02 logikaja nem valtozott.
+
+## 2026-08-28 — MissionHUD: elo ellenseg szamlalo elrejtese
+
+A hullam-kuldeteseknel a HUD eddig felulirta a kuldetes leirasat az elo ellensegek
+szamaval ("Semmisitsd meg mind az ellenseget! / Elo: 3"). Ez a szam felrevezeto tud
+lenni — a bazison atjuto ellensegek is kikerulnek a szamlalobol, es a Planet_01
+wave-rendszerenek duplazasi eseteinel is pontatlan lesz.
+
+- Uj `MissionHUD.showProgressForSurviveWave` flag (alapbol **false**)
+- SurviveWave kuldetesnel mostantol csak a cim + leiras latszik
+  (pl. "Tamadas alatt!" / "Az ellenseg ratamadt a bazisra!")
+- `UpdateWaveText()` korai kilepessel hagyja a helyen a kuldetes leirasat
+- `HandleMissionProgressChanged()` SurviveWave eseten szam nelkul irja ki a leirast
+  (vedohalo: a MissionManager jelenleg nem tuzeli ezt wave-kuldetesre)
+- A CollectResource es ReturnToNPC utvonal valtozatlan, ott marad az (x/y) allas
+- A teljesiteskori CompletionMessage es a TELJESITVE! banner is valtozatlan
+
+Backward compatible: a flag Inspectorban bekapcsolhato, ha megis kell a szamlalo.
+A jelenetek szerializalt adataban nincs benne a mezo, igy alapertelmezetten false —
+Unity-ben nincs teendo.
