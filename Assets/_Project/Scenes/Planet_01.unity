@@ -67817,7 +67817,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoyagerUnit.Systems.MissionManager
   inventory: {fileID: 95563065}
   waveManager: {fileID: 232087754}
-  currentMission: {fileID: 11400000, guid: 7970d44389725734d996ec7531af4ae1, type: 2}
+  currentMission: {fileID: 0}
 --- !u!4 &519849767
 Transform:
   m_ObjectHideFlags: 0
@@ -85414,7 +85414,7 @@ MonoBehaviour:
   afterMission1Dialog: {fileID: 11400000, guid: 8208b72edac9b0f4fa222db5d3daa578, type: 2}
   afterMission2Dialog: {fileID: 11400000, guid: 77a6d1a0f236aed4b9d70f8b6e846b4e, type: 2}
   finalDialog: {fileID: 11400000, guid: 994d778cceb8b464aaa8c850d1e64990, type: 2}
-  returnToMainMenuAfterFinal: 1
+  returnToMainMenuAfterFinal: 0
   mainMenuSceneName: MainMenu
   nextSceneName: Planet_02
   autoLoadNextScene: 0
@@ -85425,7 +85425,7 @@ MonoBehaviour:
   crystalsRequired: 5
   activateShieldOnFinal: 1
   weaponReward: {fileID: 0}
-  finalCompletePopup: {fileID: 0}
+  finalCompletePopup: {fileID: 218650231}
   statsResultPanel: {fileID: 0}
   gameStatsTracker: {fileID: 0}
   interactKey: 20
